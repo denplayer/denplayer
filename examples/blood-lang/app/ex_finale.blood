@@ -430,37 +430,41 @@ pub fn finale_draw(s: FinaleState, mut v: web.View<FinaleMsg>) {
     let _ = s
     v.section { v =>
         v.id("wasm")
-        v.class("bs-band")
+        v.class("bs-band dn-fluid-band")
         v.div { v =>
-            v.class("bs-rail")
+            v.class("bs-rail dn-fluid-head")
+            v.p { v => v.class("dn-kicker"); v.text("live playground") }
             v.h2 { v => v.text("playable in the browser") }
             v.p { v => v.text("Denplayer ships game worlds straight to the browser: WebAssembly runs them, WebGL2 draws them.") }
         }
         v.div { v =>
-            v.class("bs-body bs-explain")
+            v.class("bs-body bs-explain dn-fluid-body")
             v.p { v =>
-                v.class("try")
+                v.class("try dn-fluid-try")
                 v.text("a live fluid playground for game worlds. ")
                 v.span { v =>
                     v.class("try-act")
                     v.text("click to splash it, hold to pull it.")
                 }
             }
-            v.canvas { v =>
-                v.id("cv-finale")
-                v.class("liquid")
-                v.tabindex("0")
-                v.role("button")
-                v.aria_label("move the pointer or use the arrow keys to stir the fluid. click or press space to splash it. hold to pull it.")
-                v.on_pointer_enter(.Enter)
-                v.on_pointer_move(.Move)
-                v.on_pointer_down(.Down)
-                v.on_pointer_up(.Up)
-                v.on_pointer_cancel(.Cancel)
-                v.on_lost_pointer_capture(.Lost)
-                v.on_keydown(.KeyDown)
-                v.on_keyup(.KeyUp)
-                v.on_blur(.Blur)
+            v.div { v =>
+                v.class("dn-fluid-stage")
+                v.canvas { v =>
+                    v.id("cv-finale")
+                    v.class("liquid")
+                    v.tabindex("0")
+                    v.role("button")
+                    v.aria_label("move the pointer or use the arrow keys to stir the fluid. click or press space to splash it. hold to pull it.")
+                    v.on_pointer_enter(.Enter)
+                    v.on_pointer_move(.Move)
+                    v.on_pointer_down(.Down)
+                    v.on_pointer_up(.Up)
+                    v.on_pointer_cancel(.Cancel)
+                    v.on_lost_pointer_capture(.Lost)
+                    v.on_keydown(.KeyDown)
+                    v.on_keyup(.KeyUp)
+                    v.on_blur(.Blur)
+                }
             }
             v.p { v =>
                 v.class("liquid-stats")
@@ -492,8 +496,9 @@ pub fn finale_draw(s: FinaleState, mut v: web.View<FinaleMsg>) {
 priv fn finale_pointer(s: FinaleState, pe: web.PointerEvent) -> (f32, f32) {
     let rw = if pe.width > 1.0 { pe.width.to_f32() } else if s.w > 1.0 { s.w } else { 896.0 }
     let rh = if pe.height > 1.0 { pe.height.to_f32() } else if s.h > 1.0 { s.h } else { 416.0 }
-    let u = pe.x.to_f32() / rw * 896.0
-    let v = pe.y.to_f32() / rh * 416.0
+    let sc = std.f32.max(rw / 896.0, rh / 416.0)
+    let u = 448.0 + (pe.x.to_f32() / rw - 0.5) * rw / std.f32.max(sc, 0.001)
+    let v = 208.0 + (pe.y.to_f32() / rh - 0.5) * rh / std.f32.max(sc, 0.001)
     (std.f32.min(896.0, std.f32.max(0.0, u)), std.f32.min(416.0, std.f32.max(0.0, v)))
 }
 
@@ -696,6 +701,7 @@ priv fn finale_paint(mut s: FinaleState, mut cmds: web.Cmds<FinaleMsg>) {
     if !s.gl_ready { g.create_frag_program(1u32, finale_kawaii_glsl()); s.gl_ready = true }
     g.use_program(1u32)
     g.uniform_1i("kawaii", if s.kawaii { 1i32 } else { 0i32 })
+    g.uniform_2f("u_res", s.w, s.h)
     let uv = finale_uniforms(s)
     g.uniform_4fv("u_blob", uv.view_of())
     g.draw_fullscreen()
@@ -708,6 +714,7 @@ priv fn finale_kawaii_glsl() -> str {
     b.push_str("precision highp float;\n")
     b.push_str("uniform vec4 u_blob[32];\n")
     b.push_str("uniform int kawaii;\n")
+    b.push_str("uniform vec2 u_res;\n")
     b.push_str("in vec2 v_uv;\n")
     b.push_str("out vec4 color;\n")
     b.push_str("const vec3 paper = vec3(.97, .951, .912);\n")
@@ -756,8 +763,9 @@ priv fn finale_kawaii_glsl() -> str {
     b.push_str("  return 1.0 - smoothstep(lo - 0.26, lo + 0.26, r);\n")
     b.push_str("}\n")
     b.push_str("void main() {\n")
-    b.push_str("  vec2 px = vec2(v_uv.x * 896.0, (1.0 - v_uv.y) * 416.0);\n")
-    b.push_str("  vec2 uv = px / vec2(896.0, 416.0);\n")
+    b.push_str("  float sc = max(u_res.x / 896.0, u_res.y / 416.0);\n")
+    b.push_str("  vec2 px = (vec2(v_uv.x, 1.0 - v_uv.y) - 0.5) * u_res / max(sc, 0.001) + vec2(448.0, 208.0);\n")
+    b.push_str("  vec2 uv = vec2(v_uv.x, 1.0 - v_uv.y);\n")
     b.push_str("  float st = dust(px, uv);\n")
     b.push_str("  vec3 fg = fieldGrad(px); float f = max(fg.x, 0.0);\n")
     b.push_str("  float a = clamp((f - 0.14) * 1.15, 0.0, 1.0);\n")

@@ -358,3 +358,51 @@
 @media (prefers-reduced-motion: reduce) {
   .dn-hero-live .dn-dot { animation: none; }
 }
+
+/* ── Fluid playground: full-bleed left to right ────────────────────────────── */
+.dn-sheet .dn-fluid-band {
+  display: block;
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-left: 0;
+  padding-right: 0;
+}
+.dn-sheet .dn-fluid-band .dn-fluid-head {
+  width: min(1220px, 100vw - 80px);
+  margin-left: auto;
+  margin-right: auto;
+}
+.dn-sheet .dn-fluid-band .bs-body {
+  max-width: none;
+  width: 100%;
+}
+.dn-sheet .dn-fluid-band .dn-fluid-try,
+.dn-sheet .dn-fluid-band .liquid-stats,
+.dn-sheet .dn-fluid-band .home-source {
+  width: min(920px, 100vw - 48px);
+  margin-left: auto;
+  margin-right: auto;
+}
+.dn-sheet .dn-fluid-band .dn-fluid-try { margin-top: 1.4em; }
+.dn-sheet .dn-fluid-stage {
+  position: relative;
+  width: 100vw;
+  margin: 0.6em 0 0;
+  background: radial-gradient(ellipse 70% 85% at 50% 50%, rgba(90, 12, 24, 0.22), transparent 74%);
+}
+.dn-sheet #wasm .liquid {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: clamp(440px, 82svh, 900px);
+  aspect-ratio: auto;
+  margin: 0;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (max-width: 760px) {
+  .dn-sheet #wasm .liquid { height: clamp(360px, 74svh, 640px); }
+  .dn-sheet .dn-fluid-band .dn-fluid-head { width: min(100vw - 40px, 1220px); }
+}
