@@ -204,9 +204,9 @@ pub fn effects_draw(s: EffectsState, mut v: web.View<EffectsMsg>) {
         v.class("bs-band")
         v.div { v =>
             v.class("bs-rail")
-            v.h2 { v => v.text("typed effects") }
-            v.p { v => v.code { v => v.text("needs") }; v.text(" lists the services an AI agent function uses.") }
-            v.p { v => v.code { v => v.text("provide") }; v.text(" chooses which implementation it gets, so tests can replace it.") }
+            v.h2 { v => v.text("agent tools") }
+            v.p { v => v.code { v => v.text("needs") }; v.text(" lists the tools an AI agent calls.") }
+            v.p { v => v.code { v => v.text("provide") }; v.text(" swaps the live service for a sandbox, so every path is tested.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain")
@@ -230,8 +230,8 @@ pub fn effects_draw(s: EffectsState, mut v: web.View<EffectsMsg>) {
             }
             v.p { v =>
                 v.class("try")
-                v.text("the agent saves a note with a clock and a filesystem. ")
-                v.span { v => v.class("try-act"); v.text("compare production with tests.") }
+                v.text("an agent saves a run note with a clock and a filesystem. ")
+                v.span { v => v.class("try-act"); v.text("compare live with sandbox.") }
             }
             v.div { v =>
                 v.class("eff-stage"); v.role("group"); v.aria_label(aria)
@@ -408,7 +408,7 @@ priv fn effects_paint(mut s: EffectsState, mut cmds: web.Cmds<EffectsMsg>) {
 }
 
 priv fn effects_tab_label(i: u32) -> str {
-    if i == 0u32 { "production" } else if i == 1u32 { "test" } else { "write error" }
+    if i == 0u32 { "live" } else if i == 1u32 { "sandbox" } else { "write error" }
 }
 
 priv fn effects_outcome(mode: u32) -> str {

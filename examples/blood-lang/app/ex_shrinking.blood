@@ -187,14 +187,14 @@ pub fn shrink_draw(s: ShrinkState, mut v: web.View<ShrinkMsg>) {
         v.div { v =>
             v.class("bs-rail")
             v.h2 { v => v.text("property test") }
-            v.p { v => v.text("property tests for blockchain contracts and game logic: random inputs are shrunk to a minimal repro.") }
+            v.p { v => v.text("property tests hammer blockchain contracts and game logic with random actions, then shrink every failure into a minimal repro.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain")
             shrink_controls(s, mut v)
             v.p { v =>
                 v.class("try")
-                v.text("a bank vault. a locked balance must never decrease. ")
+                v.text("a token vault. a locked balance must never decrease. ")
                 v.span { v => v.class("try-act"); v.text("press play.") }
             }
             v.div { v => v.class("vault-case"); v.role("status"); v.text(shrink_case_text(s)) }
@@ -626,7 +626,7 @@ priv fn shrink_source(s: ShrinkState, mut v: web.View<ShrinkMsg>) {
                     }
                     if idx == 3u32 {
                         v.el("i") { v =>
-                            v.class("source-note"); v.attr("data-tone", "warn"); v.text("missing lock check")
+                            v.class("source-note"); v.attr("data-tone", "warn"); v.text("missing lock guard")
                         }
                     }
                     if idx == 17u32 {

@@ -15,7 +15,7 @@ Requires `blood 0.0.28` on `PATH` and `wasm-ld` (`brew install lld` on macOS).
 
 ## Structure
 
-- `examples/blood-lang/app/ex_*.blood` — 13 animated islands (hero, build speed, metaprogramming, model checking, game lab, property test, typed effects, incremental build, refinement types, WebAssembly, borrowing, concurrency, bounds safety).
+- `examples/blood-lang/app/ex_*.blood` — 13 animated islands (hero, ship velocity, generative pipelines, model checking, game lab, property test, agent tools, fast iterations, smart guardrails, playable in the browser, safe shared state, parallel agents, memory safe).
 - `examples/blood-lang/site/main.blood` — site builder, English SEO head, JSON-LD, Denplayer editorial bands, 404.
 - `assets/css/denplayer.css` — animation overlay (drop breathe, stamp land, marquee, bar grow, scroll-driven band reveal, pulse).
 - `assets/public/logo.png`, `assets/public/llms.txt` — logo and community overview.

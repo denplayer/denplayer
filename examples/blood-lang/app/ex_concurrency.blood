@@ -561,9 +561,9 @@ priv fn conc_caption_list(caption: str, mut v: web.View<ConcMsg>) {
 pub fn conc_draw(s: ConcState, mut v: web.View<ConcMsg>) {
     let caption = conc_caption(s); v.section { v =>
         v.id("concurrency"); v.class("bs-band"); v.div { v =>
-            v.class("bs-rail"); v.h2 { v => v.text("concurrency") }
-            v.p { v => v.text("run AI agent tasks together, or race them and cancel the rest.") }
-            v.p { v => v.text("a scope waits for every task to finish, including cleanup after cancellation.") }
+            v.class("bs-rail"); v.h2 { v => v.text("parallel agents") }
+            v.p { v => v.text("run AI agents in parallel, or race them and cancel the rest.") }
+            v.p { v => v.text("a squad scope waits for every agent to finish, including cleanup after cancellation.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain"); v.div { v =>

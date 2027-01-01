@@ -424,8 +424,8 @@ priv fn borrow_tab_btn(active: bool, idx: u32, label: str, mut v: web.View<Borro
 
 priv fn borrow_rail(mut v: web.View<BorrowMsg>) {
     v.div { v =>
-        v.class("bs-rail"); v.h2 { v => v.text("no lifetime annotations") }
-        v.p { v => v.text("safe AI infrastructure: the compiler proves a borrowed view cannot outlive the value it borrows.") }
+        v.class("bs-rail"); v.h2 { v => v.text("safe shared state") }
+        v.p { v => v.text("safe AI infrastructure: a borrowed view can never outlive the value it reads, so shared state stays safe without manual lifetimes.") }
     }
 }
 
@@ -614,7 +614,7 @@ pub fn borrow_draw(s: BorrowState, mut v: web.View<BorrowMsg>) {
                 }
             }
             v.p { v =>
-                v.class("try"); v.text("longer returns a view of the longer string. "); v.span { v =>
+                v.class("try"); v.text("longer returns a view of the longer value. "); v.span { v =>
                     v.class("try-act"); v.text("swap the inputs.")
                 }
             }

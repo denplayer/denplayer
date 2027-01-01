@@ -206,16 +206,16 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("01 / by the numbers") }
-                            v.h2 { v => v.text("The room") }
-                            v.p { v => v.text("A builder collective rooted in Padang. Smaller than a conference, louder than a meetup.") }
+                            v.p { v => v.class("dn-kicker"); v.text("01 / the collective") }
+                            v.h2 { v => v.text("50+ builders") }
+                            v.p { v => v.text("Padang builders shipping AI agents, on-chain systems, and playable worlds. Smaller than a conference, louder than a meetup.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
                             v.div { v =>
                                 v.class("dn-ticker")
                                 v.span { v => v.class("dn-dot"); v.aria_hidden() }
-                                v.span { v => v.text("PADANG · SUMATERA BARAT · LIVE COMMUNITY SNAPSHOT") }
+                                v.span { v => v.text("PADANG · SUMATERA BARAT · THE ROOM IS OPEN") }
                             }
                             v.div { v =>
                                 v.class("dn-stats")
@@ -225,7 +225,7 @@ priv fn home_page(
                             }
                             v.p { v =>
                                 v.class("dn-stat-note")
-                                v.text("Illustrative launch snapshot — replace with live member, project, and event counts once the registry is connected.")
+                                v.text("Snapshot numbers for the launch site — swap in live member, project, and demo counts once the community registry is connected.")
                             }
                         }
                     }
@@ -236,22 +236,22 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("02 / what we build") }
-                            v.h2 { v => v.text("Three tracks") }
-                            v.p { v => v.text("Every member ships in one track and collaborates across the other two.") }
+                            v.p { v => v.class("dn-kicker"); v.text("02 / three tracks") }
+                            v.h2 { v => v.text("Pick a track") }
+                            v.p { v => v.text("Every builder ships in one track and pairs across the other two. Cross-pollination is the point.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
                             v.div { v =>
                                 v.class("dn-tracks")
                                 dn_track(mut v, "AI", "Intelligent systems",
-                                    "Agents, retrieval, local inference, and tools that do real work.",
+                                    "Ship agents that actually work: retrieval, local inference, and tool use.",
                                     ["agent workflows & tool use", "on-device / local models", "evals, data & retrieval"])
                                 dn_track(mut v, "CHAIN", "On-chain products",
-                                    "Contracts, wallets, and verifiable systems built for people, not speculators.",
+                                    "Contracts, wallets, and verifiable systems built for users, not charts.",
                                     ["smart contracts & audits", "wallet UX & account abstraction", "indexers, L2s & real-world assets"])
                                 dn_track(mut v, "GAME", "Playable worlds",
-                                    "Interactive worlds, game systems, and the tools that make them feel alive.",
+                                    "Interactive worlds, game feel, shaders, and the tools that bring them alive.",
                                     ["gameplay prototypes", "shaders, audio & procedural art", "multiplayer & world tooling"])
                             }
                         }
@@ -263,9 +263,9 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("03 / where the work goes") }
-                            v.h2 { v => v.text("The mix") }
-                            v.p { v => v.text("A rough split of what the room is shipping right now.") }
+                            v.p { v => v.class("dn-kicker"); v.text("03 / where we ship") }
+                            v.h2 { v => v.text("What the room builds") }
+                            v.p { v => v.text("A rough split of what Padang builders are putting into the world right now.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
@@ -277,7 +277,7 @@ priv fn home_page(
                             }
                             v.p { v =>
                                 v.class("dn-bar-note")
-                                v.text("Sample distribution across 50+ members · illustrative placeholder data.")
+                                v.text("Illustrative split across 50+ members · replace with live registry numbers.")
                             }
                         }
                     }
@@ -288,22 +288,22 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("04 / how a week works") }
-                            v.h2 { v => v.text("The rhythm") }
-                            v.p { v => v.text("One cadence, three tracks, zero slide decks.") }
+                            v.p { v => v.class("dn-kicker"); v.text("04 / the weekly loop") }
+                            v.h2 { v => v.text("Build. Break. Demo.") }
+                            v.p { v => v.text("One weekly cadence, three tracks, zero slide decks.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
                             v.div { v =>
                                 v.class("dn-rhythm")
                                 dn_step(mut v, "MON", "Pitch & squad up",
-                                    "Bring a problem or a half-working prototype. Form squads of two to four.", "weekly")
-                                dn_step(mut v, "WED", "Build & critique",
-                                    "Mid-sprint work-in-progress review. Unblock, pair, swap skills.", "weekly")
+                                    "Bring a problem or a half-broken prototype. Leave with a squad of two to four.", "weekly")
+                                dn_step(mut v, "WED", "Build & unblock",
+                                    "Mid-sprint WIP review. Break the blocker, pair up, swap skills.", "weekly")
                                 dn_step(mut v, "SAT", "Demo night · Padang",
-                                    "Live demos in AI, blockchain, and games. Ship, break, fix, repeat.", "weekly")
-                                dn_step(mut v, "14D", "Ship a slice",
-                                    "Two sprints from idea to something people can actually touch.", "per cycle")
+                                    "Live demos across AI, chain, and games. Show the rough edges, fix them in public.", "weekly")
+                                dn_step(mut v, "14D", "Ship a playable slice",
+                                    "Two sprints from napkin sketch to something the room can actually use.", "per cycle")
                             }
                         }
                     }
@@ -322,7 +322,7 @@ priv fn home_page(
                             v.class("dn-stage")
                             v.p { v =>
                                 v.class("dn-join-copy")
-                                v.text("Denplayer is a ground-level builder collective in Padang: people who would rather show a running build than talk about a roadmap. We meet in person, build in public, and pull newcomers into real projects from week one.")
+                                v.text("Denplayer is a ground-level builder collective in Padang. We show running builds instead of roadmaps, meet in person, ship in public, and put newcomers onto real projects from week one.")
                             }
                             v.div { v =>
                                 v.class("dn-ticker")
@@ -338,18 +338,18 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("06 / the rules") }
+                            v.p { v => v.class("dn-kicker"); v.text("06 / how we work") }
                             v.h2 { v => v.text("Manifesto") }
-                            v.p { v => v.text("Short enough to remember. Hard enough to keep.") }
+                            v.p { v => v.text("Four lines. No hierarchy, no gatekeeping.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
                             v.ol { v =>
                                 v.class("dn-manifesto")
-                                dn_manifesto_line(mut v, "Ship first.", "A working slice beats a perfect deck every single time.")
+                                dn_manifesto_line(mut v, "Ship first.", "A running demo beats a polished deck every single time.")
                                 dn_manifesto_line(mut v, "Build together.", "Cross-track squads: a game needs agents, a model needs a wallet, a chain needs a world.")
-                                dn_manifesto_line(mut v, "Show the rough edges.", "Demos are for feedback, not applause. Bring the bug.")
-                                dn_manifesto_line(mut v, "Stay local, ship global.", "Padang is where we meet; the work goes everywhere.")
+                                dn_manifesto_line(mut v, "Show the rough edges.", "Demo night is for feedback, not applause. Bring the bug.")
+                                dn_manifesto_line(mut v, "Rooted in Padang, shipped everywhere.", "Padang is where we meet; the work reaches the world.")
                             }
                         }
                     }
@@ -362,7 +362,7 @@ priv fn home_page(
                             v.class("dn-rail")
                             v.p { v => v.class("dn-kicker"); v.text("07 / pull up a chair") }
                             v.h2 { v => v.text("Join") }
-                            v.p { v => v.text("Bring one thing you are building.") }
+                            v.p { v => v.text("Bring a build. Leave with a team.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
@@ -370,7 +370,7 @@ priv fn home_page(
                                 v.class("dn-join")
                                 v.p { v =>
                                     v.class("dn-join-copy")
-                                    v.text("50+ builders in Padang across AI, blockchain, and games. Walk in with an idea, leave with a squad.")
+                                    v.text("50+ builders in Padang across AI, blockchain, and games. Show up with an idea, walk out with collaborators and a build plan.")
                                 }
                                 v.div { v =>
                                     v.class("dn-join-actions")
@@ -381,7 +381,7 @@ priv fn home_page(
                                     }
                                     v.a("#rhythm") { v =>
                                         v.class("dn-link")
-                                        v.text("See the weekly rhythm")
+                                        v.text("See the weekly loop")
                                     }
                                 }
                             }

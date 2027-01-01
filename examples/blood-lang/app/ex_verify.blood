@@ -209,7 +209,7 @@ pub fn verify_draw(s: VerifyState, mut v: web.View<VerifyMsg>) {
         v.div { v =>
             v.class("bs-rail")
             v.h2 { v => v.text("model checking") }
-            v.p { v => v.text("model checking explores every state a blockchain contract can reach. when a rule breaks, it shows the shortest path to the bug.") }
+            v.p { v => v.text("we prove blockchain contracts and AI agents before launch: explore every reachable state, and if a rule breaks, surface the shortest path to the bug.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain")
@@ -228,9 +228,9 @@ pub fn verify_draw(s: VerifyState, mut v: web.View<VerifyMsg>) {
             }
             v.p { v =>
                 v.class("try")
-                v.text("a smart contract airlock. both doors must never be open at once.")
+                v.text("a vault contract. both release gates must never open at once.")
                 v.text(" ")
-                v.span { v => v.class("try-act"); v.text("compare the two versions.") }
+                v.span { v => v.class("try-act"); v.text("toggle bug vs fixed.") }
             }
             v.div { v =>
                 v.class("air-demo")

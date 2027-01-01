@@ -249,21 +249,21 @@ pub fn refine_draw(s: RefineState, mut v: web.View<RefineMsg>) {
         v.class("bs-band")
         v.div { v =>
             v.class("bs-rail")
-            v.h2 { v => v.text("refinement types") }
+            v.h2 { v => v.text("smart guardrails") }
             v.p { v =>
                 v.code { v => v.text("where") }
-                v.text(" validates smart contract data: the compiler rejects any value outside the rule.")
+                v.text(" suggests limits for on-chain data; anything outside the rule is rejected before launch.")
             }
             v.p { v =>
                 v.code { v => v.text(".check") }
-                v.text(" validates input at runtime.")
+                v.text(" validates live input at runtime.")
             }
         }
         v.div { v =>
             v.class("bs-body bs-explain")
             v.p { v =>
                 v.class("try")
-                v.text("Month accepts 1 through 12. ")
+                v.text("A mint batch accepts 1 through 12. ")
                 v.span { v => v.class("try-act"); v.text("drag the slider.") }
             }
             v.div { v =>
@@ -323,7 +323,7 @@ pub fn refine_draw(s: RefineState, mut v: web.View<RefineMsg>) {
                     v.class("month-names")
                     v.aria_hidden()
                     v.span { v => v.text("no") }
-                    v.span { v => v.text("valid months") }
+                    v.span { v => v.text("valid batches") }
                     v.span { v => v.text("no") }
                 }
             }

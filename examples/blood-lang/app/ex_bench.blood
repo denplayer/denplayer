@@ -198,7 +198,7 @@ pub fn bench_draw(s: BenchState, mut v: web.View<BenchMsg>) {
     v.section { v =>
         v.id("bench")
         v.class("bs-band bs-band-first")
-        v.aria_label("Performance comparison")
+        v.aria_label("Community build velocity")
         bench_rail(s, mut v)
         bench_body(s, mut v)
     }
@@ -365,13 +365,13 @@ priv fn bench_tab_label(i: u32) -> str {
 
 priv fn bench_workload(i: u32) -> str {
     match i {
-        0u32 => "inference",
-        1u32 => "tool, agent",
-        2u32 => "contract",
-        3u32 => "render, world",
-        4u32 => "frame, shader",
-        5u32 => "wasm, cdn",
-        _ => "sprint, demo",
+        0u32 => "agent loop",
+        1u32 => "tool chain",
+        2u32 => "contract call",
+        3u32 => "world tick",
+        4u32 => "shader frame",
+        5u32 => "wasm build",
+        _ => "demo night",
     }
 }
 
@@ -401,13 +401,13 @@ priv fn bench_headline(i: u32) -> str {
 
 priv fn bench_suite_text(i: u32) -> str {
     match i {
-        0u32 => "faster at local inference on a 50 MB workload.",
-        1u32 => "faster at chaining tools and agents on 15 MB of data.",
-        2u32 => "faster at streaming contract state on the gsoc workload.",
-        3u32 => "faster at rendering world level 6 at 1.1% smaller size.",
-        4u32 => "faster at batching shaders with identical output.",
-        5u32 => "faster at loading a 4K build with identical pixels.",
-        _ => "36% lighter. one WebAssembly module for six community workloads, after gzip.",
+        0u32 => "from rough prompt to a working AI agent demo in one sprint.",
+        1u32 => "from three loose scripts to one reliable agent toolchain.",
+        2u32 => "from testnet sketch to audited contract flow on chain.",
+        3u32 => "from grey-box level to a world that holds its frame budget.",
+        4u32 => "from flat sprites to a live shader batch with identical output.",
+        5u32 => "from local build to a 4K demo that loads fast on Padang Wi-Fi.",
+        _ => "lighter demos. one WebAssembly module carries six community workloads.",
     }
 }
 
@@ -450,11 +450,11 @@ priv fn bench_row(tab: u32, row: u64) -> (str, f32, str, str, str) {
 priv fn bench_rail(s: BenchState, mut v: web.View<BenchMsg>) {
     v.div { v =>
         v.class("bs-rail")
-        v.h2 { v => v.text("build speed") }
+        v.h2 { v => v.text("ship velocity") }
         bench_headlines(s, mut v)
         v.a(bench_href(s.tab)) { v =>
             v.class("bs-rail-link")
-            v.text("full results ")
+            v.text("see the sprint ")
             bench_out_arrow(mut v)
         }
     }
@@ -555,7 +555,7 @@ priv fn bench_tabs(s: BenchState, mut v: web.View<BenchMsg>) {
         v.div { v =>
             v.class("bs-chart-tabs")
             v.role("tablist")
-            v.aria_label("Performance comparison")
+            v.aria_label("Community build velocity")
             v.bool_attr("data-spot", true)
             for i in 0..7u64 {
                 let active = i == s.tab.to_u64()

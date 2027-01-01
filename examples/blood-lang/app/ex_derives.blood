@@ -178,7 +178,7 @@ pub fn derives_draw(s: DerivesState, mut v: web.View<DerivesMsg>) {
     v.section { v =>
         v.id("meta"); v.class("bs-band")
         v.div { v =>
-            v.class("bs-rail"); v.h2 { v => v.text("metaprogramming") }; v.p { v => v.code { v => v.text("@derive") }; v.text(" generates typed AI pipelines and data code at compile time.") }
+            v.class("bs-rail"); v.h2 { v => v.text("generative pipelines") }; v.p { v => v.code { v => v.text("@derive") }; v.text(" turns raw project data into typed AI, blockchain, and game assets at build time.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain"); derives_tabs(s, mut v); derives_copy_pages(s, mut v); derives_examples(s, mut v); derives_code_pages(s, mut v)
@@ -391,7 +391,7 @@ priv fn derives_tabs(s: DerivesState, mut v: web.View<DerivesMsg>) {
     v.div { v =>
         v.class("bs-charts-head bs-charts-head-only")
         v.div { v =>
-            v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Metaprogramming examples"); v.bool_attr("data-spot", true); derives_tab_button("JSON", 0u32, s.tab == 0u32, mut v); derives_tab_button("CLI", 1u32, s.tab == 1u32, mut v); derives_tab_button("SoA", 2u32, s.tab == 2u32, mut v); derives_tab_button("HTTP", 3u32, s.tab == 3u32, mut v)
+            v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Pipeline examples"); v.bool_attr("data-spot", true); derives_tab_button("JSON", 0u32, s.tab == 0u32, mut v); derives_tab_button("CLI", 1u32, s.tab == 1u32, mut v); derives_tab_button("SoA", 2u32, s.tab == 2u32, mut v); derives_tab_button("HTTP", 3u32, s.tab == 3u32, mut v)
             v.span { v =>
                 v.class("bs-spot-anchor"); v.aria_hidden(); v.bool_attr("hidden", true)
             }
@@ -410,7 +410,7 @@ priv fn derives_try_page(active: bool, text: str, act: str, mut v: web.View<Deri
 }
 priv fn derives_copy_pages(s: DerivesState, mut v: web.View<DerivesMsg>) {
     v.div { v =>
-        v.class("ink-pages derive-explanation"); derives_try_page(s.tab == 0u32, "a moon observation as JSON.", "click a crater to add or remove its name.", mut v); derives_try_page(s.tab == 1u32, "a command with two flags.", "change the moons or the rings.", mut v); derives_try_page(s.tab == 2u32, "stars stored as x and y columns.", "drag a star.", mut v); derives_try_page(s.tab == 3u32, "a URL for each star chart. spaces become %20.", "drag the globe.", mut v)
+        v.class("ink-pages derive-explanation"); derives_try_page(s.tab == 0u32, "a moon scanner payload as JSON.", "tap a crater to add or remove its name.", mut v); derives_try_page(s.tab == 1u32, "a world config with two flags.", "change the moons or the rings.", mut v); derives_try_page(s.tab == 2u32, "stars stored as x and y columns.", "drag a star to tune the chart.", mut v); derives_try_page(s.tab == 3u32, "a share link for each star chart. spaces become %20.", "drag the globe.", mut v)
     }
 }
 priv fn derives_level_attrs(active: bool, mut v: web.View<DerivesMsg>) {

@@ -646,8 +646,8 @@ pub fn safety_draw(s: SafetyState, mut v: web.View<SafetyMsg>) {
     let trapped = safety_trapped(s); let message = safety_message(s, trapped); let needle_txt = if s.needle == 32u8 { "space" } else { safety_char(s.needle) }
     let act_txt = if s.narrow { "tap a byte or drag past the end." } else { "click a byte or drag the window past the end." }; v.section { v =>
         v.id("proof"); v.class("bs-band"); v.div { v =>
-            v.class("bs-rail"); v.h2 { v => v.text("zero unsafe") }
-            v.p { v => v.text("a safe game engine can load 32 bytes at once. the loop length check lets the compiler drop the extra bounds check in release builds.") }
+            v.class("bs-rail"); v.h2 { v => v.text("memory safe") }
+            v.p { v => v.text("our safe game engine loads 32 bytes at once. the loop length check lets the compiler drop the extra bounds check in release builds.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain"); v.div { v =>

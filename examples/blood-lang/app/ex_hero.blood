@@ -357,11 +357,11 @@ priv fn hero_lockup(s: HeroState, mut v: web.View<HeroMsg>) {
 priv fn hero_lead(mut v: web.View<HeroMsg>) {
     v.p { v =>
         v.class("bs-hero-lead")
-        v.text("a ")
-        v.a("#tracks") { v => v.class("bs-stamp"); v.text("builder collective") }
-        v.text(" in ")
+        v.text("would you rather ")
+        v.a("#tracks") { v => v.class("bs-stamp"); v.text("build in public") }
+        v.text(" than talk roadmaps? join ")
         v.a("#padang") { v => v.class("bs-stamp"); v.text("padang") }
-        v.text(" shipping real products in ")
+        v.text("'s builder collective shipping ")
         v.a("#tracks") { v => v.class("bs-stamp"); v.text("AI") }
         v.text(", ")
         v.a("#tracks") { v => v.class("bs-stamp"); v.text("blockchain") }
@@ -369,7 +369,7 @@ priv fn hero_lead(mut v: web.View<HeroMsg>) {
         v.a("#tracks") { v => v.class("bs-stamp"); v.text("games") }
         v.text(".")
         v.br()
-        v.text("50+ builders. weekly sprints. open collaboration. ")
+        v.text("50+ builders. 14-day sprints. demo night every week. ")
         v.a("#join") { v => v.class("bs-stamp"); v.text("join the room") }
         v.text(".")
     }
@@ -508,19 +508,19 @@ priv fn hero_tilt(n: u32) -> str {
 }
 
 priv fn hero_join_lines(mut v: web.View<HeroMsg>) {
-    v.span { v => v.class("start-line"); v.text("denplayer · padang builder community · 50+ members") }
+    v.span { v => v.class("start-line"); v.text("denplayer · padang builder collective · 50+ members") }
     v.text("\n")
-    v.span { v => v.class("start-line"); v.text("bring one thing you are building. leave with two collaborators.") }
+    v.span { v => v.class("start-line"); v.text("bring one thing you are building. leave with a squad.") }
     v.text("\n")
-    v.span { v => v.class("start-line"); v.text("tracks: AI / blockchain / game  ·  weekly demo night") }
+    v.span { v => v.class("start-line"); v.text("AI / blockchain / game · build night every Wednesday") }
 }
 
 priv fn hero_build_lines(mut v: web.View<HeroMsg>) {
     v.span { v => v.class("start-line"); v.text("pick a track: AI agents · on-chain systems · playable worlds") }
     v.text("\n")
-    v.span { v => v.class("start-line"); v.text("ship a vertical slice in 14 days with a squad of 3") }
+    v.span { v => v.class("start-line"); v.text("14 days, one squad, one shipped playable demo") }
     v.text("\n")
-    v.span { v => v.class("start-line"); v.text("demo it live at the next Padang build night") }
+    v.span { v => v.class("start-line"); v.text("present it live at the next Padang demo night") }
 }
 
 priv fn hero_links(mut v: web.View<HeroMsg>) {
@@ -564,9 +564,9 @@ priv fn hero_out_arrow(mut v: web.View<HeroMsg>) {
 
 priv fn hero_cmd_text(tab: u32) -> str {
     if tab == 0u32 {
-        "denplayer · padang builder community · 50+ members\nbring one thing you are building. leave with two collaborators.\ntracks: AI / blockchain / game · weekly demo night"
+        "denplayer · padang builder collective · 50+ members\nbring one thing you are building. leave with a squad.\nAI / blockchain / game · build night every Wednesday"
     } else {
-        "pick a track: AI agents · on-chain systems · playable worlds\nship a vertical slice in 14 days with a squad of 3\ndemo it live at the next Padang build night"
+        "pick a track: AI agents · on-chain systems · playable worlds\n14 days, one squad, one shipped playable demo\npresent it live at the next Padang demo night"
     }
 }
 
