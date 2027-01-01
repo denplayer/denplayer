@@ -226,12 +226,12 @@ pub fn beat_draw(s: BeatState, mut v: web.View<BeatMsg>) {
         v.id("ui")
         v.div { v =>
             v.class("bs-rail")
-            v.h2 { v => v.text("native ui") }
-            v.p { v => v.text("one codebase for browser, macOS, and Linux — built with Blood for cross-platform games and native apps.") }
+            v.h2 { v => v.text("game lab") }
+            v.p { v => v.text("one interface for browser, macOS, and Linux — build an interactive drum machine for your next game jam.") }
             v.el("a") { v =>
                 v.class("bs-rail-link")
                 v.href("https://github.com/denplayer")
-                v.text("Denplayer UI ")
+                v.text("Join Denplayer ")
                 v.svg_el("svg") { v =>
                     v.class("bs-out")
                     v.attr("viewBox", "0 0 12 12")

@@ -434,13 +434,13 @@ pub fn finale_draw(s: FinaleState, mut v: web.View<FinaleMsg>) {
         v.div { v =>
             v.class("bs-rail")
             v.h2 { v => v.text("WebAssembly") }
-            v.p { v => v.text("Denplayer builds compile to WebAssembly so they run directly in the browser.") }
+            v.p { v => v.text("Denplayer projects compile to WebAssembly so they run directly in the browser.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain")
             v.p { v =>
                 v.class("try")
-                v.text("a fluid simulation for game worlds, written in Blood and drawn with WebGL2. ")
+                v.text("a fluid simulation for game worlds, drawn live with WebGL2. ")
                 v.span { v =>
                     v.class("try-act")
                     v.text("click to splash it, hold to pull it.")

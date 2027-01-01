@@ -1,6 +1,6 @@
 # Denplayer
 
-> Denplayer is a community of 50+ builders in Padang, Sumatera Barat, Indonesia. We ship real projects across AI, blockchain, and games using Blood and WebAssembly.
+> Denplayer is a community of 50+ builders in Padang, Sumatera Barat, Indonesia. We ship real projects across AI, blockchain, and games using WebAssembly and open web technology.
 
 ## What we build
 

@@ -600,7 +600,7 @@ priv fn safety_pane_blood(mut v: web.View<SafetyMsg>) {
 priv fn safety_pane_asm(mut v: web.View<SafetyMsg>) {
     v.div { v =>
         v.p { v =>
-            v.class("model-use scan-from"); v.text("Blood compiles "); v.code { v => v.text("has_byte") }
+            v.class("model-use scan-from"); v.text("Denplayer lowers "); v.code { v => v.text("has_byte") }
             v.text(" to this x86-64 loop. it checks the length once per 32 bytes.")
         }
         v.pre { v =>
@@ -615,7 +615,7 @@ priv fn safety_pane_asm(mut v: web.View<SafetyMsg>) {
 priv fn safety_pane_rust(mut v: web.View<SafetyMsg>) {
     v.div { v =>
         v.p { v =>
-            v.class("model-use scan-from"); v.text("the same search in Rust. its AVX2 load takes a raw pointer, so it needs "); v.code { v => v.text("unsafe") }
+            v.class("model-use scan-from"); v.text("the same search with an unchecked AVX2 load: it takes a raw pointer, so it needs "); v.code { v => v.text("unsafe") }
             v.text(". "); v.code { v => v.text("data.contains(&b)") }
             v.text(" is a safe alternative.")
         }
@@ -664,8 +664,8 @@ pub fn safety_draw(s: SafetyState, mut v: web.View<SafetyMsg>) {
             }
             v.div { v =>
                 v.class("bs-charts-head bs-charts-head-only"); v.div { v =>
-                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Byte search"); v.bool_attr("data-spot", true); safety_tab_btn(s.tab == 0u32, 0u32, "Blood", mut v)
-                    safety_tab_btn(s.tab == 1u32, 1u32, "compiled", mut v); safety_tab_btn(s.tab == 2u32, 2u32, "Rust", mut v)
+                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Byte search"); v.bool_attr("data-spot", true); safety_tab_btn(s.tab == 0u32, 0u32, "safe", mut v)
+                    safety_tab_btn(s.tab == 1u32, 1u32, "compiled", mut v); safety_tab_btn(s.tab == 2u32, 2u32, "unsafe", mut v)
                     v.span { v => v.class("bs-spot-anchor"); v.aria_hidden(); v.bool_attr("hidden", true) }
                 }
             }

@@ -20,7 +20,7 @@ priv fn site_head(
     h.theme_color = "#0a0a0a"
     h.color_scheme = "dark"
     h.robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    h.meta("keywords", "Denplayer, Padang, Indonesia, builder community, AI agents, blockchain, game development, WebAssembly, Blood, developer community")
+    h.meta("keywords", "Denplayer, Padang, Indonesia, builder community, AI agents, blockchain, game development, WebAssembly, developer community")
     h.meta("author", "Denplayer")
     h.meta("application-name", "Denplayer")
     h.meta("apple-mobile-web-app-title", "Denplayer")
@@ -60,7 +60,7 @@ priv fn site_head(
 }
 
 priv fn site_org_json_ld() -> str {
-    "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Denplayer\",\"alternateName\":\"Denplayer Builder Community\",\"description\":\"A community of 50+ builders in Padang, Indonesia shipping AI, blockchain, and game projects.\",\"url\":\"https://denplayer.dev/\",\"sameAs\":[\"https://github.com/denplayer\"],\"knowsAbout\":[\"AI\",\"Blockchain\",\"Game Development\",\"WebAssembly\",\"Blood\"],\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Padang\",\"addressRegion\":\"Sumatera Barat\",\"addressCountry\":\"ID\"}}"
+    "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Denplayer\",\"alternateName\":\"Denplayer Builder Community\",\"description\":\"A community of 50+ builders in Padang, Indonesia shipping AI, blockchain, and game projects.\",\"url\":\"https://denplayer.dev/\",\"sameAs\":[\"https://github.com/denplayer\"],\"knowsAbout\":[\"AI\",\"Blockchain\",\"Game Development\",\"WebAssembly\",\"Builder Community\"],\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Padang\",\"addressRegion\":\"Sumatera Barat\",\"addressCountry\":\"ID\"}}"
 }
 
 priv fn site_website_json_ld() -> str {
@@ -558,7 +558,7 @@ priv fn site_copy_blood_assets(
 }
 
 priv fn site_llms_fallback() -> str {
-    "# Blood\n\n> A stupidly fast language for building anything. Blood is memory-safe and has no garbage collector. It is in early pre-alpha, with no backward compatibility before 1.0. Cryptography and TLS are unaudited. Do not use it in production.\n\n## Install\n\nFollow the [README](https://github.com/anomalyco/blood#readme). It lists the supported platforms and prerequisites. Prebuilt compilers are on [GitHub Releases](https://github.com/anomalyco/blood/releases). If there is no archive for your platform, stop and say so.\n\nAsk before running an installer. Then check the toolchain with a new project:\n\n    blood --version\n    blood new hello && cd hello && blood check && blood test && blood build && blood run\n\n## Editors\n\nSetup for VS Code, Zed, Neovim and Sublime Text is in [editors/](https://github.com/anomalyco/blood/blob/HEAD/editors/README.md). blood lsp is the language server.\n\n## Working with an agent\n\nRead skills/blood/SKILL.md in the [repository](https://github.com/anomalyco/blood) before writing Blood. The same directory contains examples and references. blood guide explains the syntax and core rules. blood guide std lists the standard library. After an edit, run blood check and blood test.\n"
+    "# Denplayer\n\n> Denplayer is a community of 50+ builders in Padang, Sumatera Barat, Indonesia shipping projects in AI, blockchain, and games.\n\n## What we build\n\n- AI: agents, retrieval, local inference, evals, and tooling.\n- Blockchain: smart contracts, wallet UX, indexers, and real-world assets.\n- Game: gameplay prototypes, shaders, procedural art, audio, and multiplayer tooling.\n\n## Links\n\n- GitHub: https://github.com/denplayer\n- Site: https://denplayer.dev/\n"
 }
 
 priv fn site_llms_text(blood_repo: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
@@ -570,7 +570,7 @@ priv fn site_llms_text(blood_repo: str) -> str needs { std.sys.Fs } fails { std.
 }
 
 priv fn site_server_readme() -> str {
-    "# Denplayer server bundle\n\nStatic site output for Denplayer, built by examples/blood-lang/site.\n\n- server.wasm: compiled Blood Worker (examples/blood-lang/worker), entry symbol bw_http_root.\n- blood-worker.js: Cloudflare Workers fetch adapter (no app-specific JS).\n- ../index.html, ../changelog.html, ../404.html, ../assets/, ../favicon.svg, ../llms.txt.\n\nDeploy with Wrangler or any Cloudflare Workers asset configuration that runs blood-worker.js with server.wasm as a wasm module and serves the parent directory as static assets.\n"
+    "# Denplayer server bundle\n\nStatic site output for Denplayer, built by examples/blood-lang/site.\n\n- server.wasm: compiled worker module, entry symbol bw_http_root.\n- blood-worker.js: Cloudflare Workers fetch adapter (no app-specific JS).\n- ../index.html, ../404.html, ../assets/, ../favicon.svg, ../llms.txt.\n\nDeploy with Wrangler or any Cloudflare Workers asset configuration that runs blood-worker.js with server.wasm as a wasm module and serves the parent directory as static assets.\n"
 }
 
 priv fn site_require_file(path: str, hint: str) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
@@ -640,7 +640,6 @@ priv fn site_run_build() -> bool needs { std.sys.Fs, std.sys.Stdio, std.sys.Env 
 
     site.add_raw_file("server/server.wasm", "target/blood-lang-worker.wasm")?
     site.add_raw_file("server/blood-worker.js", "js/blood-worker.min.js")?
-    site.add_raw("server/README.txt", site_server_readme())
 
     site.add_page(
         "/",
