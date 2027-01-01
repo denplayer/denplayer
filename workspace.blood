@@ -1,32 +1,15 @@
-// blood-web v4 workspace (Blood 0.0.28).
-// Note: the legacy `examples/blood-lang` snapshot (35K LOC, v1 API) remains on
-// disk outside `members` pending a follow-up decision to archive or remove it;
-// the live site lives in `anomalyco/blood/site/`.
+// Denplayer — blood-lang.org static website (`examples/blood-lang`), built with pinned v1 toolchain.
 Workspace {
     toolchain: "0.0.28"
     members: [
-        "pkg/sync",
-        "pkg/sync/sql",
-        "pkg/web",
-        "pkg/web/slots",
-        "pkg/web/ui",
-        "pkg/web/runtime",
-        "pkg/web/sync",
-        "pkg/web/auth",
-        "pkg/web/auth/sql",
-        "pkg/web/http",
-        "pkg/web/dev",
-        "pkg/web/build",
-        "examples/counter",
-        "examples/slots-counter",
-        "examples/todo",
-        "examples/crud",
-        "examples/landing",
-        "examples/fullstack-todo/contract",
-        "examples/fullstack-todo/ui",
-        "examples/fullstack-todo/wasm",
-        "examples/fullstack-todo/server",
-        "examples/fullstack-todo/dev",
+        ".blood-web/pkg/web",
+        ".blood-web/pkg/web_build",
+        "examples/blood-lang/app",
+        "examples/blood-lang/site",
+        "examples/blood-lang/worker",
+        "examples/blood-lang/seq",
+        "examples/blood-lang/anime_seq",
+        "examples/blood-lang/requiem",
     ]
     grants: [
         Grant { source: .Blood, via: ["http", "schedule"], caps: [.Clock] }
