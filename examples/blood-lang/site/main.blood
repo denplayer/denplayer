@@ -17,7 +17,23 @@ priv fn site_head(
     let h = web.Head.new(title)
     h.description = desc.clone()
     h.canonical = canonical.clone()
-    h.theme_color = "#090909"
+    h.theme_color = "#0a0a0a"
+    h.color_scheme = "dark"
+    h.robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    h.meta("keywords", "Denplayer, Padang, Sumatera Barat, builder community, komunitas builder, AI, blockchain, game, WebAssembly, Blood, developer community Indonesia")
+    h.meta("author", "Denplayer")
+    h.meta("application-name", "Denplayer")
+    h.meta("apple-mobile-web-app-title", "Denplayer")
+    h.meta("geo.region", "ID-SB")
+    h.meta("geo.placename", "Padang")
+    h.twitter = web.TwitterMeta {
+        card: "summary_large_image",
+        site: "@denplayer",
+        title: title.clone(),
+        description: desc.clone(),
+        image: "https://denplayer.dev/card.png",
+        image_alt: image_alt.clone(),
+    }
     h.links.push(web.LinkTag { rel: "alternate", href: "./llms.txt", type_attr: "text/plain" })
     h.links.push(web.LinkTag { rel: "icon", href: "./logo.png" })
     h.preload_font("./fonts/openmono-kinky-400.woff2")
@@ -32,9 +48,10 @@ priv fn site_head(
         site_name: "Denplayer",
         title: title.clone(),
         description: desc.clone(),
-        locale: "",
+        locale: "id_ID",
         url: canonical.clone(),
         image: "https://denplayer.dev/card.png",
+        image_type: "image/png",
         image_width: "1200",
         image_height: "630",
         image_alt: image_alt.clone(),
@@ -43,7 +60,7 @@ priv fn site_head(
 }
 
 priv fn site_org_json_ld() -> str {
-    "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Denplayer\",\"description\":\"Community of builders in Padang, Indonesia. We build projects across AI, blockchain, and games.\",\"url\":\"https://denplayer.dev/\",\"sameAs\":[\"https://github.com/denplayer\"],\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Padang\",\"addressRegion\":\"Sumatera Barat\",\"addressCountry\":\"ID\"}}"
+    "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Denplayer\",\"alternateName\":\"Denplayer Builder Community\",\"description\":\"Komunitas 50+ builder di Padang, Sumatera Barat yang membangun proyek AI, blockchain, dan game.\",\"url\":\"https://denplayer.dev/\",\"sameAs\":[\"https://github.com/denplayer\"],\"knowsAbout\":[\"AI\",\"Blockchain\",\"Game Development\",\"WebAssembly\",\"Blood\"],\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Padang\",\"addressRegion\":\"Sumatera Barat\",\"addressCountry\":\"ID\"}}"
 }
 
 priv fn site_website_json_ld() -> str {
@@ -189,26 +206,26 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("01 / by the numbers") }
-                            v.h2 { v => v.text("The room") }
-                            v.p { v => v.text("A builder community rooted in Padang. Smaller than a conference, louder than a meetup.") }
+                            v.p { v => v.class("dn-kicker"); v.text("01 / angka komunitas") }
+                            v.h2 { v => v.text("Komunitas") }
+                            v.p { v => v.text("Komunitas builder yang berakar di Padang. Lebih kecil dari konferensi, lebih ramai dari meetup.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
                             v.div { v =>
                                 v.class("dn-ticker")
                                 v.span { v => v.class("dn-dot"); v.aria_hidden() }
-                                v.span { v => v.text("PADANG · SUMATERA BARAT · LIVE COMMUNITY SNAPSHOT") }
+                                v.span { v => v.text("PADANG · SUMATERA BARAT · SNAPSHOT KOMUNITAS") }
                             }
                             v.div { v =>
                                 v.class("dn-stats")
-                                dn_stat(mut v, "50+", "active builders", "founders, engineers, designers, artists")
+                                dn_stat(mut v, "50+", "active builders", "founder, engineer, desainer, artist")
                                 dn_stat(mut v, "03", "build tracks", "AI · blockchain · game")
-                                dn_stat(mut v, "14d", "sprint cycle", "idea to playable demo")
+                                dn_stat(mut v, "14d", "sprint cycle", "ide sampai demo yang bisa dimainkan")
                             }
                             v.p { v =>
                                 v.class("dn-stat-note")
-                                v.text("Illustrative community snapshot for the launch site — replace with live member, project, and event counts when the registry is connected.")
+                                v.text("Snapshot ilustratif untuk peluncuran situs — ganti dengan jumlah member, proyek, dan event live saat registry terhubung.")
                             }
                         }
                     }
@@ -219,9 +236,9 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("02 / what we build") }
-                            v.h2 { v => v.text("Three tracks") }
-                            v.p { v => v.text("Every member ships in one track and collaborates across the other two.") }
+                            v.p { v => v.class("dn-kicker"); v.text("02 / apa yang kami bangun") }
+                            v.h2 { v => v.text("Tiga jalur") }
+                            v.p { v => v.text("Setiap member merilis proyek di satu jalur dan berkolaborasi lintas dua jalur lainnya.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
@@ -246,9 +263,9 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("03 / where the work goes") }
-                            v.h2 { v => v.text("The mix") }
-                            v.p { v => v.text("A rough split of what the room is shipping right now.") }
+                            v.p { v => v.class("dn-kicker"); v.text("03 / ke mana karya pergi") }
+                            v.h2 { v => v.text("Komposisi") }
+                            v.p { v => v.text("Pembagian kasar proyek yang sedang dibangun komunitas saat ini.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
@@ -260,7 +277,7 @@ priv fn home_page(
                             }
                             v.p { v =>
                                 v.class("dn-bar-note")
-                                v.text("Sample distribution across 50+ members · illustrative placeholder data.")
+                                v.text("Distribusi contoh dari 50+ member · data ilustratif sementara.")
                             }
                         }
                     }
@@ -271,22 +288,22 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("04 / how a week works") }
-                            v.h2 { v => v.text("The rhythm") }
-                            v.p { v => v.text("One cadence, three tracks, zero slide decks.") }
+                            v.p { v => v.class("dn-kicker"); v.text("04 / ritme mingguan") }
+                            v.h2 { v => v.text("Ritme") }
+                            v.p { v => v.text("Satu ritme, tiga jalur, tanpa slide deck.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
                             v.div { v =>
                                 v.class("dn-rhythm")
-                                dn_step(mut v, "MON", "Pitch & squad up",
-                                    "Bring a problem or a half-working prototype. Form squads of two to four.", "weekly")
-                                dn_step(mut v, "WED", "Build & critique",
-                                    "Mid-sprint work-in-progress review. Unblock, pair, swap skills.", "weekly")
+                                dn_step(mut v, "MON", "Pitch & bentuk tim",
+                                    "Bawa masalah atau prototipe setengah jadi. Bentuk tim dua sampai empat orang.", "weekly")
+                                dn_step(mut v, "WED", "Bangun & kritik",
+                                    "Review tengah sprint. Buka blokir, pair, tukar keahlian.", "weekly")
                                 dn_step(mut v, "SAT", "Demo night · Padang",
-                                    "Live demos in AI, blockchain, and games. Ship, break, fix, repeat.", "weekly")
-                                dn_step(mut v, "14D", "Ship a slice",
-                                    "Two sprints from idea to something people can actually touch.", "per cycle")
+                                    "Demo live AI, blockchain, dan game. Rilis, rusak, perbaiki, ulangi.", "weekly")
+                                dn_step(mut v, "14D", "Rilis satu slice",
+                                    "Dua sprint dari ide sampai sesuatu yang benar-benar bisa disentuh orang.", "per cycle")
                             }
                         }
                     }
@@ -297,7 +314,7 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("05 / home base") }
+                            v.p { v => v.class("dn-kicker"); v.text("05 / basis kami") }
                             v.h2 { v => v.text("Padang") }
                             v.p { v => v.text("Sumatera Barat, Indonesia. Local roots, global output.") }
                         }
@@ -305,7 +322,7 @@ priv fn home_page(
                             v.class("dn-stage")
                             v.p { v =>
                                 v.class("dn-join-copy")
-                                v.text("Denplayer is a ground-level builder community in Padang: people who would rather show a running build than talk about a roadmap. We meet in person, build in public, and pull newcomers into real projects from week one.")
+                                v.text("Denplayer adalah komunitas builder akar rumput di Padang: orang yang lebih suka menunjukkan build yang jalan daripada membahas roadmap. Kami bertemu langsung, membangun di publik, dan mengajak pendatang baru ke proyek nyata sejak minggu pertama.")
                             }
                             v.div { v =>
                                 v.class("dn-ticker")
@@ -321,18 +338,18 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("06 / the rules") }
+                            v.p { v => v.class("dn-kicker"); v.text("06 / aturan main") }
                             v.h2 { v => v.text("Manifesto") }
-                            v.p { v => v.text("Short enough to remember. Hard enough to keep.") }
+                            v.p { v => v.text("Singkat untuk diingat. Keras untuk dijaga.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
                             v.ol { v =>
                                 v.class("dn-manifesto")
-                                dn_manifesto_line(mut v, "Ship first.", "A working slice beats a perfect deck every single time.")
-                                dn_manifesto_line(mut v, "Build together.", "Cross-track squads: a game needs agents, a model needs a wallet, a chain needs a world.")
-                                dn_manifesto_line(mut v, "Show the rough edges.", "Demos are for feedback, not applause. Bring the bug.")
-                                dn_manifesto_line(mut v, "Stay local, ship global.", "Padang is where we meet; the work goes everywhere.")
+                                dn_manifesto_line(mut v, "Rilis dulu.", "Slice yang jalan selalu mengalahkan deck yang sempurna.")
+                                dn_manifesto_line(mut v, "Bangun bareng.", "Tim lintas jalur: game butuh agen, model butuh wallet, chain butuh dunia.")
+                                dn_manifesto_line(mut v, "Tampilkan sisi kasar.", "Demo untuk masukan, bukan tepuk tangan. Bawa bug-nya.")
+                                dn_manifesto_line(mut v, "Akar lokal, rilis global.", "Padang tempat kami bertemu; karya kami sampai ke mana-mana.")
                             }
                         }
                     }
@@ -343,9 +360,9 @@ priv fn home_page(
                         v.class("dn-band")
                         v.div { v =>
                             v.class("dn-rail")
-                            v.p { v => v.class("dn-kicker"); v.text("07 / pull up a chair") }
+                            v.p { v => v.class("dn-kicker"); v.text("07 / gabung") }
                             v.h2 { v => v.text("Join") }
-                            v.p { v => v.text("Bring one thing you are building.") }
+                            v.p { v => v.text("Bawa satu hal yang sedang kamu bangun.") }
                         }
                         v.div { v =>
                             v.class("dn-stage")
@@ -353,7 +370,7 @@ priv fn home_page(
                                 v.class("dn-join")
                                 v.p { v =>
                                     v.class("dn-join-copy")
-                                    v.text("50+ builders in Padang across AI, blockchain, and games. Walk in with an idea, leave with a squad.")
+                                    v.text("50+ builder di Padang di bidang AI, blockchain, dan game. Datang dengan ide, pulang dengan tim.")
                                 }
                                 v.div { v =>
                                     v.class("dn-join-actions")
@@ -364,7 +381,7 @@ priv fn home_page(
                                     }
                                     v.a("#rhythm") { v =>
                                         v.class("dn-link")
-                                        v.text("See the weekly rhythm")
+                                        v.text("Lihat ritme mingguan")
                                     }
                                 }
                             }
@@ -376,20 +393,21 @@ priv fn home_page(
         }
     }
     let h = site_head(
-        "Denplayer — builder community in Padang",
-        "Denplayer is a community of 50+ builders in Padang, Indonesia shipping projects in AI, blockchain, and games.",
+        "Denplayer — Komunitas Builder Padang | AI, Blockchain & Game",
+        "Denplayer adalah komunitas 50+ builder di Padang, Sumatera Barat. Kami membangun proyek AI, blockchain, dan game lewat sprint mingguan dan demo night.",
         canonical,
         css_url,
-        "Denplayer — builder community in Padang",
+        "Denplayer — Komunitas Builder Padang untuk AI, Blockchain & Game",
     )
     h.strict_csp = true
-    h.view_transitions = false
+    h.view_transitions = true
     h.module_script(canvas2d_url)
     h.module_script(gpu_url)
     h.module_script(audio_url)
     h.add_json_ld(site_org_json_ld())
     h.add_json_ld(site_website_json_ld())
     let d = web.Document.from_view(move h, v)
+    d.lang = "id"
     d.body_style = "margin:0;background:#0a0a0a"
     d
 }
@@ -403,13 +421,13 @@ priv fn not_found_page(css_url: str) -> web.Document {
     v.div { v =>
         v.class("nf")
         v.p { v => v.class("nf-code"); v.text("404") }
-        v.h1 { v => v.text("That page does not exist.") }
-        v.p { v => v.text("The ink ran dry. Head back to Denplayer.") }
-        v.a("/") { v => v.text("Back home") }
+        v.h1 { v => v.text("Halaman tidak ditemukan.") }
+        v.p { v => v.text("Tinta habis. Kembali ke beranda Denplayer.") }
+        v.a("/") { v => v.text("Ke beranda") }
     }
     let h = site_head(
-        "Not found — Denplayer",
-        "Page not found.",
+        "Halaman tidak ditemukan — Denplayer",
+        "Halaman tidak ditemukan di situs Denplayer.",
         "",
         css_url,
         "Denplayer — builder community in Padang",

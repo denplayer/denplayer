@@ -227,11 +227,11 @@ pub fn beat_draw(s: BeatState, mut v: web.View<BeatMsg>) {
         v.div { v =>
             v.class("bs-rail")
             v.h2 { v => v.text("native ui") }
-            v.p { v => v.text("build native apps in Blood. the same code runs on macOS, Linux and in the browser.") }
+            v.p { v => v.text("satu basis kode untuk browser, macOS, dan Linux — dibangun dengan Blood untuk game dan aplikasi native lintas platform.") }
             v.el("a") { v =>
                 v.class("bs-rail-link")
-                v.href("https://github.com/anomalyco/blood/tree/HEAD/pkg/ui")
-                v.text("pkg/ui ")
+                v.href("https://github.com/denplayer")
+                v.text("Denplayer UI ")
                 v.svg_el("svg") { v =>
                     v.class("bs-out")
                     v.attr("viewBox", "0 0 12 12")
@@ -260,8 +260,8 @@ pub fn beat_draw(s: BeatState, mut v: web.View<BeatMsg>) {
             }
             v.p { v =>
                 v.class("try")
-                v.text("a drum machine. ")
-                v.span { v => v.class("try-act"); v.text("tap a drum.") }
+                v.text("drum machine interaktif. ")
+                v.span { v => v.class("try-act"); v.text("ketuk drumnya.") }
             }
             v.div { v =>
                 v.class("ui-demo")
@@ -269,7 +269,7 @@ pub fn beat_draw(s: BeatState, mut v: web.View<BeatMsg>) {
                     v.class("ui-window")
                     v.attr("data-os", os_key)
                     v.role("group")
-                    v.aria_label("Drum machine")
+                    v.aria_label("Drum machine interaktif")
                     v.attr("style", w_style)
                     v.div { v =>
                         v.class("ui-surface")
@@ -317,7 +317,7 @@ priv fn beat_tabs(mut v: web.View<BeatMsg>, s: BeatState) {
     v.div { v =>
         v.class("bs-chart-tabs")
         v.role("tablist")
-        v.aria_label("Demo platform")
+        v.aria_label("Platform demo")
         v.bool_attr("data-spot", true)
         v.attr("style", beat_spot_style(s.os))
         beat_tab(mut v, s, 0u8, "browser", "0px")

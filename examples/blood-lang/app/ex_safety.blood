@@ -600,8 +600,8 @@ priv fn safety_pane_blood(mut v: web.View<SafetyMsg>) {
 priv fn safety_pane_asm(mut v: web.View<SafetyMsg>) {
     v.div { v =>
         v.p { v =>
-            v.class("model-use scan-from"); v.text("Blood compiles "); v.code { v => v.text("has_byte") }
-            v.text(" to this x86-64 loop. it checks the length once per 32 bytes.")
+            v.class("model-use scan-from"); v.text("Blood mengompilasi "); v.code { v => v.text("has_byte") }
+            v.text(" menjadi loop x86-64 ini. panjang diperiksa sekali per 32 byte.")
         }
         v.pre { v =>
             v.class("rust-example scan-asm"); safety_asm_line("loop:", "", mut v); safety_asm_line("    mov       rdx, rcx", "", mut v)
@@ -615,9 +615,9 @@ priv fn safety_pane_asm(mut v: web.View<SafetyMsg>) {
 priv fn safety_pane_rust(mut v: web.View<SafetyMsg>) {
     v.div { v =>
         v.p { v =>
-            v.class("model-use scan-from"); v.text("the same search in Rust. its AVX2 load takes a raw pointer, so it needs "); v.code { v => v.text("unsafe") }
+            v.class("model-use scan-from"); v.text("pencarian yang sama di Rust. load AVX2 memakai raw pointer, sehingga butuh "); v.code { v => v.text("unsafe") }
             v.text(". "); v.code { v => v.text("data.contains(&b)") }
-            v.text(" is a safe alternative.")
+            v.text(" adalah alternatif yang aman.")
         }
         v.pre { v =>
             v.class("rust-example")
@@ -646,17 +646,17 @@ pub fn safety_draw(s: SafetyState, mut v: web.View<SafetyMsg>) {
     let trapped = safety_trapped(s); let message = safety_message(s, trapped); let needle_txt = if s.needle == 32u8 { "space" } else { safety_char(s.needle) }
     let act_txt = if s.narrow { "tap a byte or drag past the end." } else { "click a byte or drag the window past the end." }; v.section { v =>
         v.id("proof"); v.class("bs-band"); v.div { v =>
-            v.class("bs-rail"); v.h2 { v => v.text("zero unsafe") }
-            v.p { v => v.text("safe code can load 32 bytes at once. the length check in the loop lets the compiler remove the extra bounds check in release builds.") }
+            v.class("bs-rail"); v.h2 { v => v.text("nol unsafe") }
+            v.p { v => v.text("engine game yang aman bisa memuat 32 byte sekaligus. pengecekan panjang di loop membuat kompiler menghapus bounds check ekstra pada build rilis.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain"); v.div { v =>
                 v.class("byte-search"); v.div { v =>
                     v.class("search-head"); v.p { v =>
-                        v.class("try"); v.text("find "); v.mark { v => v.class("search-needle"); v.text(needle_txt) }
-                        v.text(" in this text. "); v.span { v => v.class("try-act"); v.text(act_txt) }
+                        v.class("try"); v.text("cari "); v.mark { v => v.class("search-needle"); v.text(needle_txt) }
+                        v.text(" di teks ini. "); v.span { v => v.class("try-act"); v.text(act_txt) }
                     }
-                    v.button { v => v.type_attr("button"); v.class("search-replay"); v.on_click(.Replay); v.text("replay") }
+                    v.button { v => v.type_attr("button"); v.class("search-replay"); v.on_click(.Replay); v.text("ulang") }
                 }
                 safety_stage(s, trapped, mut v); v.p { v =>
                     v.class("search-result"); v.role("status"); v.bool_attr("data-trap", trapped); v.text(message)
@@ -664,7 +664,7 @@ pub fn safety_draw(s: SafetyState, mut v: web.View<SafetyMsg>) {
             }
             v.div { v =>
                 v.class("bs-charts-head bs-charts-head-only"); v.div { v =>
-                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Byte search"); v.bool_attr("data-spot", true); safety_tab_btn(s.tab == 0u32, 0u32, "Blood", mut v)
+                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Pencarian byte"); v.bool_attr("data-spot", true); safety_tab_btn(s.tab == 0u32, 0u32, "Blood", mut v)
                     safety_tab_btn(s.tab == 1u32, 1u32, "compiled", mut v); safety_tab_btn(s.tab == 2u32, 2u32, "Rust", mut v)
                     v.span { v => v.class("bs-spot-anchor"); v.aria_hidden(); v.bool_attr("hidden", true) }
                 }

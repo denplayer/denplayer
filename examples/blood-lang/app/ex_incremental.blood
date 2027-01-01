@@ -179,15 +179,15 @@ pub fn incr_draw(s: IncrState, mut v: web.View<IncrMsg>) {
     v.section { v =>
         v.id("store")
         v.class("bs-band")
-        v.aria_label("Incremental compilation")
+        v.aria_label("Incremental build")
         v.on_keydown(.Key)
         v.div { v =>
             v.class("bs-rail")
-            v.h2 { v => v.text("incremental compilation") }
+            v.h2 { v => v.text("incremental build") }
             v.div { v =>
                 v.class("ink-pages")
-                incr_scene_page(live_mode == 0u32, "when only the body changes, Blood reuses type checks for callers. affected tests rerun.", mut v)
-                incr_scene_page(live_mode == 1u32, "when the signature changes, Blood rechecks direct callers. affected tests rerun.", mut v)
+                incr_scene_page(live_mode == 0u32, "saat hanya logika yang berubah, pengecekan ulang dipakai ulang untuk pemanggil. hanya tes terkait yang jalan.", mut v)
+                incr_scene_page(live_mode == 1u32, "saat antarmuka berubah, pemanggil langsung diperiksa ulang. tes terkait dijalankan ulang.", mut v)
             }
         }
         v.div { v =>
@@ -204,7 +204,7 @@ pub fn incr_draw(s: IncrState, mut v: web.View<IncrMsg>) {
                         v.aria("selected", if live_mode == 0u32 { "true" } else { "false" })
                         if live_mode == 0u32 { v.attr("data-current", "") }
                         v.on_click(.Mode(0u32))
-                        v.text("edit body")
+                        v.text("ubah logika")
                     }
                     v.button { v =>
                         v.type_attr("button"); v.role("tab")
@@ -212,7 +212,7 @@ pub fn incr_draw(s: IncrState, mut v: web.View<IncrMsg>) {
                         v.aria("selected", if live_mode == 1u32 { "true" } else { "false" })
                         if live_mode == 1u32 { v.attr("data-current", "") }
                         v.on_click(.Mode(1u32))
-                        v.text("change signature")
+                        v.text("ubah antarmuka")
                     }
                     v.span { v =>
                         v.class("bs-spot-anchor"); v.aria_hidden(); v.hidden(true)
@@ -221,8 +221,8 @@ pub fn incr_draw(s: IncrState, mut v: web.View<IncrMsg>) {
             }
             v.p { v =>
                 v.class("try")
-                v.text("an online order. ")
-                v.span { v => v.class("try-act"); v.text("click a function to edit it.") }
+                v.text("loop game order online. ")
+                v.span { v => v.class("try-act"); v.text("klik fungsi untuk mengubahnya.") }
             }
             v.div { v =>
                 v.class("ic-stat-box")

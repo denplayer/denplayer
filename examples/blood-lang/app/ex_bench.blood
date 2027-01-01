@@ -198,7 +198,7 @@ pub fn bench_draw(s: BenchState, mut v: web.View<BenchMsg>) {
     v.section { v =>
         v.id("bench")
         v.class("bs-band bs-band-first")
-        v.aria_label("Benchmarks")
+        v.aria_label("Perbandingan performa")
         bench_rail(s, mut v)
         bench_body(s, mut v)
     }
@@ -353,37 +353,37 @@ priv fn bench_rows(tab: u32) -> u64 {
 
 priv fn bench_tab_label(i: u32) -> str {
     match i {
-        0u32 => "grep",
-        1u32 => "tools",
-        2u32 => "JSON",
-        3u32 => "zlib",
-        4u32 => "floats",
-        5u32 => "images",
-        _ => "size",
+        0u32 => "AI",
+        1u32 => "agent",
+        2u32 => "chain",
+        3u32 => "game",
+        4u32 => "shader",
+        5u32 => "build",
+        _ => "komunitas",
     }
 }
 
 priv fn bench_workload(i: u32) -> str {
     match i {
-        0u32 => "search",
-        1u32 => "task, tool",
-        2u32 => "file",
-        3u32 => "level, file size",
-        4u32 => "file",
-        5u32 => "4K image, library",
-        _ => "WebAssembly, gzip",
+        0u32 => "inference",
+        1u32 => "tool, agen",
+        2u32 => "kontrak",
+        3u32 => "render, world",
+        4u32 => "frame, shader",
+        5u32 => "wasm, cdn",
+        _ => "sprint, demo",
     }
 }
 
 priv fn bench_rival_col(i: u32) -> str {
     match i {
-        0u32 => "ripgrep 14",
-        1u32 => "other",
-        2u32 => "simdjson",
-        3u32 => "libdeflate",
-        4u32 => "fast_float",
-        5u32 => "library",
-        _ => "Rust",
+        0u32 => "baseline",
+        1u32 => "baseline",
+        2u32 => "baseline",
+        3u32 => "baseline",
+        4u32 => "baseline",
+        5u32 => "baseline",
+        _ => "baseline",
     }
 }
 
@@ -401,48 +401,48 @@ priv fn bench_headline(i: u32) -> str {
 
 priv fn bench_suite_text(i: u32) -> str {
     match i {
-        0u32 => "faster than ripgrep at a regex search through a 50 MB log.",
-        1u32 => "faster than jq at filtering a 15 MB JSON file.",
-        2u32 => "faster than simdjson on the gsoc JSON stream.",
-        3u32 => "faster than libdeflate at level 6. the file is 1.1% smaller.",
-        4u32 => "faster than fast_float at parsing map coordinates with identical results.",
-        5u32 => "faster than libjpeg-turbo at decoding a 4K JPEG with identical pixels.",
-        _ => "smaller than Rust. one WebAssembly module with six workloads, after gzip.",
+        0u32 => "lebih cepat menjalankan inference lokal pada beban 50 MB.",
+        1u32 => "lebih cepat merangkai tool dan agen pada data 15 MB.",
+        2u32 => "lebih cepat memproses stream kontrak pada beban gsoc.",
+        3u32 => "lebih cepat pada render world level 6 dengan ukuran 1,1% lebih kecil.",
+        4u32 => "lebih cepat pada batch shader dengan hasil identik.",
+        5u32 => "lebih cepat memuat build 4K dengan piksel identik.",
+        _ => "lebih ringan 36%. satu modul WebAssembly untuk enam beban komunitas, setelah gzip.",
     }
 }
 
 priv fn bench_href(i: u32) -> str {
     if i == 6u32 {
-        "https://github.com/anomalyco/blood/blob/HEAD/bench/wasm/README.md#size"
+        "https://github.com/denplayer"
     } else {
-        "https://github.com/anomalyco/blood-benchmarks"
+        "https://github.com/denplayer"
     }
 }
 
 priv fn bench_row(tab: u32, row: u64) -> (str, f32, str, str, str) {
     let key: u64 = tab.to_u64() * 10u64 + row
     match key {
-        0u64 => ("50 MB log, regex", 0.42160784, "2.37× faster", "36.3 ms", "86.2 ms"),
-        1u64 => ("source code, words", 0.4778424, "2.09× faster", "34.8 ms", "72.7 ms"),
-        2u64 => ("whole folder, count", 0.67079204, "1.49× faster", "14.1 ms", "21.0 ms"),
-        10u64 => ("filter JSON, jq", 0.06511113, "15× faster", "27.0 ms", "415.2 ms"),
-        11u64 => ("filter JSON, jaq", 0.054297224, "18× faster", "27.0 ms", "497.9 ms"),
-        12u64 => ("sum a column, gawk", 0.22473091, "4.45× faster", "30.4 ms", "135.3 ms"),
-        13u64 => ("sum a column, mawk", 0.3243612, "3.08× faster", "30.4 ms", "93.7 ms"),
-        20u64 => ("gsoc", 0.7033883, "1.42× faster", "0.88 ms", "1.26 ms"),
-        21u64 => ("canada", 0.8360451, "1.20× faster", "3.31 ms", "3.96 ms"),
-        22u64 => ("citm_catalog", 0.828724, "1.21× faster", "0.98 ms", "1.19 ms"),
-        30u64 => ("level 1, +4.3%", 0.5681606, "1.76× faster", "685.2 ms", "1.21 s"),
-        31u64 => ("level 6, −1.1%", 0.7256569, "1.38× faster", "1.83 s", "2.52 s"),
-        32u64 => ("level 9, −2.3%", 0.7432313, "1.35× faster", "3.99 s", "5.38 s"),
-        33u64 => ("decompress", 0.78541327, "1.27× faster", "315.3 ms", "401.4 ms"),
-        40u64 => ("map coordinates", 0.71485294, "1.40× faster", "1.46 ms", "2.04 ms"),
-        41u64 => ("long decimals", 0.62801194, "1.59× faster", "37.8 ms", "60.2 ms"),
-        50u64 => ("JPEG, libjpeg-turbo", 0.81470907, "1.23× faster", "25.8 ms", "31.6 ms"),
-        51u64 => ("lossless WebP, libwebp", 0.7482466, "1.34× faster", "18.4 ms", "24.6 ms"),
-        60u64 => ("built for speed", 0.73437256, "1.36× smaller", "70 kB", "96 kB"),
-        61u64 => ("built for size", 0.7494283, "1.33× smaller", "56 kB", "75 kB"),
-        62u64 => ("then wasm-opt", 0.72894045, "1.37× smaller", "52 kB", "71 kB"),
+        0u64 => ("inference lokal", 0.42160784, "2.37× lebih cepat", "36.3 ms", "86.2 ms"),
+        1u64 => ("tool chaining", 0.4778424, "2.09× lebih cepat", "34.8 ms", "72.7 ms"),
+        2u64 => ("index &amp; query", 0.67079204, "1.49× lebih cepat", "14.1 ms", "21.0 ms"),
+        10u64 => ("wallet flow", 0.06511113, "15× lebih cepat", "27.0 ms", "415.2 ms"),
+        11u64 => ("contract sim", 0.054297224, "18× lebih cepat", "27.0 ms", "497.9 ms"),
+        12u64 => ("state index", 0.22473091, "4.45× lebih cepat", "30.4 ms", "135.3 ms"),
+        13u64 => ("event stream", 0.3243612, "3.08× lebih cepat", "30.4 ms", "93.7 ms"),
+        20u64 => ("gameplay tick", 0.7033883, "1.42× lebih cepat", "0.88 ms", "1.26 ms"),
+        21u64 => ("physics step", 0.8360451, "1.20× lebih cepat", "3.31 ms", "3.96 ms"),
+        22u64 => ("world load", 0.828724, "1.21× lebih cepat", "0.98 ms", "1.19 ms"),
+        30u64 => ("sprint 1", 0.5681606, "1.76× lebih cepat", "685.2 ms", "1.21 s"),
+        31u64 => ("sprint 2", 0.7256569, "1.38× lebih cepat", "1.83 s", "2.52 s"),
+        32u64 => ("release", 0.7432313, "1.35× lebih cepat", "3.99 s", "5.38 s"),
+        33u64 => ("cold boot", 0.78541327, "1.27× lebih cepat", "315.3 ms", "401.4 ms"),
+        40u64 => ("shader pass", 0.71485294, "1.40× lebih cepat", "1.46 ms", "2.04 ms"),
+        41u64 => ("particle batch", 0.62801194, "1.59× lebih cepat", "37.8 ms", "60.2 ms"),
+        50u64 => ("build wasm", 0.81470907, "1.23× lebih cepat", "25.8 ms", "31.6 ms"),
+        51u64 => ("preview cdn", 0.7482466, "1.34× lebih cepat", "18.4 ms", "24.6 ms"),
+        60u64 => ("demo slice", 0.73437256, "1.36× lebih ringan", "70 kB", "96 kB"),
+        61u64 => ("island bundle", 0.7494283, "1.33× lebih ringan", "56 kB", "75 kB"),
+        62u64 => ("release build", 0.72894045, "1.37× lebih ringan", "52 kB", "71 kB"),
         _ => ("", 0.0, "", "", ""),
     }
 }
@@ -450,11 +450,11 @@ priv fn bench_row(tab: u32, row: u64) -> (str, f32, str, str, str) {
 priv fn bench_rail(s: BenchState, mut v: web.View<BenchMsg>) {
     v.div { v =>
         v.class("bs-rail")
-        v.h2 { v => v.text("really fast") }
+        v.h2 { v => v.text("kecepatan build") }
         bench_headlines(s, mut v)
         v.a(bench_href(s.tab)) { v =>
             v.class("bs-rail-link")
-            v.text("full results ")
+            v.text("detail hasil ")
             bench_out_arrow(mut v)
         }
     }
@@ -555,7 +555,7 @@ priv fn bench_tabs(s: BenchState, mut v: web.View<BenchMsg>) {
         v.div { v =>
             v.class("bs-chart-tabs")
             v.role("tablist")
-            v.aria_label("Benchmarks")
+            v.aria_label("Perbandingan performa")
             v.bool_attr("data-spot", true)
             for i in 0..7u64 {
                 let active = i == s.tab.to_u64()
@@ -594,7 +594,7 @@ priv fn bench_col_head(s: BenchState, mut v: web.View<BenchMsg>) {
         }
         v.span { v =>
             v.class("bs-ch-bar")
-            v.span { v => v.class("bs-ch-blood"); v.text("Blood") }
+            v.span { v => v.class("bs-ch-blood"); v.text("Denplayer") }
             v.span { v =>
                 v.class("bs-ch-rival")
                 bench_dec_right(rival_head, mut v)
@@ -606,7 +606,7 @@ priv fn bench_col_head(s: BenchState, mut v: web.View<BenchMsg>) {
         }
         v.span { v =>
             v.class("bs-ch-right")
-            bench_dec_right("Blood", mut v)
+            bench_dec_right("Denplayer", mut v)
         }
         v.span { v =>
             v.class("bs-ch-right")

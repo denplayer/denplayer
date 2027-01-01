@@ -431,10 +431,10 @@ priv fn conc_race_svg(s: ConcState, mut v: web.View<ConcMsg>) {
     let ret_x = conc_px(exit, axis) + 10.0; v.svg("0 0 880 236") { v =>
         v.role("img"); v.aria_label("${conc_note(mode)} ${conc_summary(mode)} ${conc_result(mode)}."); v.svg_text { v =>
             v.class("race-rule-label"); v.attr("data-tone", "cancel"); v.attr("x", conc_fmt(cancel_x, 1u64)); v.attr("y", "16"); v.attr("text-anchor", "end")
-            v.attr("opacity", conc_fmt(cancel_op, 3u64)); v.text("cancel")
+            v.attr("opacity", conc_fmt(cancel_op, 3u64)); v.text("batalkan")
         }
         v.svg_text { v =>
-            v.class("race-rule-label"); v.attr("x", conc_fmt(ret_x, 1u64)); v.attr("y", "16"); v.attr("opacity", conc_fmt(ret_op, 3u64)); v.text("return")
+            v.class("race-rule-label"); v.attr("x", conc_fmt(ret_x, 1u64)); v.attr("y", "16"); v.attr("opacity", conc_fmt(ret_op, 3u64)); v.text("kembalikan")
         }
         for row in 0..4u64 {
             let word = conc_status(s, row); let tone = conc_active_tone(s, row, word); v.svg_g { v =>
@@ -456,7 +456,7 @@ priv fn conc_code_res(s: ConcState, comb: u32, scope: bool, mut v: web.View<Conc
     let on = if scope { s.mode == 3u32 && s.closed } else { s.mode == comb && s.closed }; let tone = if scope { "fact" } else if comb == 0u32 { "warn" } else { "fact" }
     v.el("i") { v =>
         v.class("source-note race-res"); v.attr("data-tone", tone); if on { v.attr("data-on", "true") }; v.attr("aria-hidden", if on { "false" } else { "true" }); if scope {
-            v.text("returns all four")
+            v.text("mengembalikan keempatnya")
         } else {
             v.span { v =>
                 v.class("race-swap race-swap-inline")
@@ -561,20 +561,20 @@ priv fn conc_caption_list(caption: str, mut v: web.View<ConcMsg>) {
 pub fn conc_draw(s: ConcState, mut v: web.View<ConcMsg>) {
     let caption = conc_caption(s); v.section { v =>
         v.id("concurrency"); v.class("bs-band"); v.div { v =>
-            v.class("bs-rail"); v.h2 { v => v.text("concurrency") }
-            v.p { v => v.text("run tasks together, or race them and cancel the rest.") }
-            v.p { v => v.text("a scope waits for every task to finish, including cleanup after cancellation.") }
+            v.class("bs-rail"); v.h2 { v => v.text("konkurensi") }
+            v.p { v => v.text("jalankan tugas agen AI bersamaan, atau balapkan lalu batalkan sisanya.") }
+            v.p { v => v.text("sebuah scope menunggu semua tugas selesai, termasuk pembersihan setelah pembatalan.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain"); v.div { v =>
                 v.class("bs-charts-head bs-charts-head-only"); v.div { v =>
-                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Task mode"); v.bool_attr("data-spot", true); conc_tab_btn(s.mode == 0u32, 0u32, "all", mut v)
+                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Mode tugas"); v.bool_attr("data-spot", true); conc_tab_btn(s.mode == 0u32, 0u32, "all", mut v)
                     conc_tab_btn(s.mode == 1u32, 1u32, "race", mut v); conc_tab_btn(s.mode == 2u32, 2u32, "race_ok", mut v); conc_tab_btn(s.mode == 3u32, 3u32, "scope", mut v)
                     v.span { v => v.class("bs-spot-anchor"); v.aria_hidden(); v.bool_attr("hidden", true) }
                 }
             }
             v.p { v =>
-                v.class("try"); v.text("four requests for the same file. "); v.span { v => v.class("try-act"); v.text("pick a mode to run them.") }
+                v.class("try"); v.text("empat permintaan untuk berkas yang sama. "); v.span { v => v.class("try-act"); v.text("pilih mode untuk menjalankannya.") }
             }
             v.div { v =>
                 v.class("race-note"); v.span { v =>

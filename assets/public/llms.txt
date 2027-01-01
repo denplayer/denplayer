@@ -1,18 +1,19 @@
 # Denplayer
 
-> Denplayer is a community of 50+ builders in Padang, Sumatera Barat, Indonesia. Members ship real projects across AI, blockchain, and games.
+> Denplayer adalah komunitas 50+ builder di Padang, Sumatera Barat, Indonesia. Kami membangun proyek di bidang AI, blockchain, dan game menggunakan Blood dan WebAssembly.
 
-## What we do
+## Apa yang kami bangun
 
-- AI: agents, retrieval, local inference, evals, and data tooling.
-- Blockchain: smart contracts, wallet UX, indexers, L2s, and real-world assets.
-- Game: gameplay prototypes, shaders, procedural art, audio, and multiplayer tooling.
+- AI: agen, retrieval, inference lokal, eval, dan tool.
+- Blockchain: smart contract, UX wallet, indexer, L2, dan aset dunia nyata.
+- Game: prototipe gameplay, shader, seni prosedural, audio, dan multiplayer.
 
-## Rhythm
+## Ritme
 
-- Weekly: build nights, critique nights, and live demo nights in Padang.
-- Sprints: 14-day cycles from idea to playable/demoable slice.
+- Mingguan: build night, critique, dan demo night live di Padang.
+- Sprint: siklus 14 hari dari ide hingga slice yang bisa dicoba.
 
-## Links
+## Tautan
 
 - GitHub: https://github.com/denplayer
+- Situs: https://denplayer.dev/

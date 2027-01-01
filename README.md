@@ -1,27 +1,26 @@
 # Denplayer
 
-Community website for **Denplayer** — 50+ builders in Padang, Indonesia shipping projects in **AI**, **blockchain**, and **games**.
+Situs komunitas **Denplayer** — 50+ builder di Padang, Sumatera Barat yang membangun proyek **AI**, **blockchain**, dan **game**.
 
-Built in [Blood](https://github.com/anomalyco/blood) (`0.0.28`) using the pinned v1 `.blood-web/` toolchain and the printed-sheet ink visual system (live WebGL2 ink-water hero, pointer ripples, ink grain, rough-edge stamps, copy feedback, sound toggle).
+Dibangun dengan [Blood](https://github.com/anomalyco/blood) (`0.0.28`) memakai toolchain v1 `.blood-web/`, sistem visual printed-sheet ink (WebGL2 ink-water hero, grain, rough-edge stamps) dan 13 island interaktif yang seluruhnya sudah disesuaikan untuk konten & SEO Denplayer (bahasa Indonesia, keyword AI/blockchain/game/Padang, JSON-LD Organization, Open Graph `id_ID`, Twitter card, robots, sitemap, `llms.txt`).
 
-## Run
+## Jalankan
 
 ```sh
-./dev.sh          # build + serve on http://127.0.0.1:4173
-./dev.sh 8080     # custom port
+./dev.sh          # build + serve di http://127.0.0.1:4173
+./dev.sh 8080     # port lain
 ```
 
-Requires `blood 0.0.28` on `PATH` and `wasm-ld` (`brew install lld` on macOS).
+Butuh `blood 0.0.28` di `PATH` dan `wasm-ld` (`brew install lld` di macOS).
 
-## Structure
+## Struktur
 
-- `examples/blood-lang/app/ex_hero.blood` — Denplayer hero island (shader, tabs, copy, audio).
-- `examples/blood-lang/site/main.blood` — static site builder, home page, editorial bands, SEO/JSON-LD.
-- `assets/css/denplayer.css` — Denplayer overlay on the ink sheet system.
-- `assets/public/logo.png` — Denplayer logo.
-- `assets/public/llms.txt` — community overview.
-- `.blood-web/` — pinned `anomalyco/blood-web` v1 packages (`web`, `web_build`).
+- `examples/blood-lang/app/ex_*.blood` — 13 island animasi (hero, kecepatan build, metaprogramming, verifikasi model, native ui, property test, typed effects, incremental build, tipe terbatasi, WebAssembly, pinjaman, konkurensi, bounds safety).
+- `examples/blood-lang/site/main.blood` — site builder, head/SEO, JSON-LD, band komunitas Denplayer, 404.
+- `assets/css/denplayer.css` — overlay animasi (drop breathe, stamp land, marquee, bar grow, scroll-driven band reveal, pulse).
+- `assets/public/logo.png`, `assets/public/llms.txt` — logo & ringkasan komunitas.
+- `.blood-web/` — paket `anomalyco/blood-web` v1 yang di-pin (`web`, `web_build`).
 
-## Statistics
+## Statistik
 
-The numbers on the site (50+ members, 3 tracks, 14-day sprints, 40% AI / 33% game / 27% blockchain) are **illustrative launch placeholders** until the live member/project registry is connected. Replace the constants in `examples/blood-lang/site/main.blood`.
+Angka (`50+` member, 3 jalur, sprint 14 hari, 40% AI / 33% game / 27% blockchain) adalah **placeholder ilustratif** untuk peluncuran; ganti konstanta di `examples/blood-lang/site/main.blood` saat registry live tersedia.

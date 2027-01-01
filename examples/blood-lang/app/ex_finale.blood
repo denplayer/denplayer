@@ -434,16 +434,16 @@ pub fn finale_draw(s: FinaleState, mut v: web.View<FinaleMsg>) {
         v.div { v =>
             v.class("bs-rail")
             v.h2 { v => v.text("WebAssembly") }
-            v.p { v => v.text("Blood compiles to WebAssembly, so it can run in a browser.") }
+            v.p { v => v.text("proyek Denplayer dikompilasi ke WebAssembly sehingga langsung jalan di browser.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain")
             v.p { v =>
                 v.class("try")
-                v.text("a fluid simulation written in Blood. WebGL2 draws it. ")
+                v.text("simulasi fluida dunia game yang ditulis di Blood dan digambar WebGL2. ")
                 v.span { v =>
                     v.class("try-act")
-                    v.text("click to splash it, hold to pull it.")
+                    v.text("klik untuk menyplash, tahan untuk menarik.")
                 }
             }
             v.canvas { v =>
@@ -451,7 +451,7 @@ pub fn finale_draw(s: FinaleState, mut v: web.View<FinaleMsg>) {
                 v.class("liquid")
                 v.tabindex("0")
                 v.role("button")
-                v.aria_label("move the pointer or use the arrow keys to stir the fluid. click or press space to splash it. hold to pull it.")
+                v.aria_label("gerakkan pointer atau tombol panah untuk mengaduk fluida. klik atau tekan spasi untuk menyplash. tahan untuk menarik.")
                 v.on_pointer_enter(.Enter)
                 v.on_pointer_move(.Move)
                 v.on_pointer_down(.Down)

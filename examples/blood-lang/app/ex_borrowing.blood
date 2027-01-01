@@ -424,8 +424,8 @@ priv fn borrow_tab_btn(active: bool, idx: u32, label: str, mut v: web.View<Borro
 
 priv fn borrow_rail(mut v: web.View<BorrowMsg>) {
     v.div { v =>
-        v.class("bs-rail"); v.h2 { v => v.text("no lifetime annotations") }
-        v.p { v => v.text("the compiler checks that a borrowed view can’t outlive the value it borrows.") }
+        v.class("bs-rail"); v.h2 { v => v.text("tanpa anotasi lifetime") }
+        v.p { v => v.text("infrastruktur AI yang aman: kompiler memastikan view pinjaman tidak hidup lebih lama dari nilainya.") }
     }
 }
 
@@ -536,7 +536,7 @@ priv fn borrow_compare(s: BorrowState, mut v: web.View<BorrowMsg>) {
     let late = s.tab == 1u32; let q = s.q; let before = borrow_before(q); let after = borrow_after(q); let cmp_x = -14.0 * q; let cal_x = 14.0 * (1.0 - q); v.div { v =>
         v.class("loan-examples"); v.h3 { v =>
             v.span { v =>
-                v.class("bs-stamp"); v.text("Blood")
+                v.class("bs-stamp"); v.text("Denplayer")
             }
         }
         v.div { v =>
@@ -585,7 +585,7 @@ priv fn borrow_compare(s: BorrowState, mut v: web.View<BorrowMsg>) {
                 }
                 v.p { v =>
                     v.class("loan-error"); v.role("status"); v.strong { v => v.text("error:") }
-                    v.text(" cannot mutate or move `name` while view `best` borrows it")
+                    v.text(" tidak bisa mengubah atau memindahkan `name` saat view `best` meminjamnya")
                 }
             }
         }
@@ -604,18 +604,18 @@ pub fn borrow_draw(s: BorrowState, mut v: web.View<BorrowMsg>) {
         v.id("borrowing"); v.class("bs-band"); borrow_rail(mut v); v.div { v =>
             v.class("bs-body bs-explain"); v.div { v =>
                 v.class("bs-charts-head bs-charts-head-only demo-head"); v.div { v =>
-                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Borrow checking"); v.bool_attr("data-spot", true); borrow_tab_btn(s.tab == 0u32, 0u32, "borrow", mut v)
+                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Pemeriksaan pinjaman"); v.bool_attr("data-spot", true); borrow_tab_btn(s.tab == 0u32, 0u32, "borrow", mut v)
                     borrow_tab_btn(s.tab == 1u32, 1u32, "move too soon", mut v); v.span { v =>
                         v.class("bs-spot-anchor"); v.aria_hidden(); v.bool_attr("hidden", true)
                     }
                 }
                 v.span { v =>
-                    v.class("sim-replay loan-swap"); v.aria_hidden(); v.on_click(.Swap); v.text("swap ↕")
+                    v.class("sim-replay loan-swap"); v.aria_hidden(); v.on_click(.Swap); v.text("tukar ↕")
                 }
             }
             v.p { v =>
-                v.class("try"); v.text("longer returns a view of the longer string. "); v.span { v =>
-                    v.class("try-act"); v.text("swap the inputs.")
+                v.class("try"); v.text("longer mengembalikan view dari string terpanjang. "); v.span { v =>
+                    v.class("try-act"); v.text("tukar inputnya.")
                 }
             }
             v.button { v =>
