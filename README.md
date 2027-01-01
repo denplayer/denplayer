@@ -1,6 +1,8 @@
 # Denplayer
 
-Blood-language static website (`examples/blood-lang`, the blood-lang.org snapshot), built with the pinned `anomalyco/blood-web` v1 toolchain in `.blood-web/`.
+Community website for **Denplayer** — 50+ builders in Padang, Indonesia shipping projects in **AI**, **blockchain**, and **games**.
+
+Built in [Blood](https://github.com/anomalyco/blood) (`0.0.28`) using the pinned v1 `.blood-web/` toolchain and the printed-sheet ink visual system (live WebGL2 ink-water hero, pointer ripples, ink grain, rough-edge stamps, copy feedback, sound toggle).
 
 ## Run
 
@@ -9,24 +11,17 @@ Blood-language static website (`examples/blood-lang`, the blood-lang.org snapsho
 ./dev.sh 8080     # custom port
 ```
 
-## Manual build
+Requires `blood 0.0.28` on `PATH` and `wasm-ld` (`brew install lld` on macOS).
 
-Requires Blood `0.0.28` (`blood` on `PATH`) and `wasm-ld` (`brew install lld` on macOS).
+## Structure
 
-```sh
-BLOOD_CALLS=off blood check --all-errors
-BLOOD_CALLS=off blood build bl_app.root -o target/page.wasm --emit cdylib --target wasm32-unknown-unknown --opt z
-BLOOD_CALLS=off blood build bl_worker.root -o target/server.wasm --emit cdylib --target wasm32-unknown-unknown --opt z
-BLOOD_CALLS=off blood build bl_seq.root -o target/seq.wasm --emit cdylib --target wasm32-unknown-unknown --opt z
-BLOOD_CALLS=off blood build bl_anime_seq.root -o target/anime-seq.wasm --emit cdylib --target wasm32-unknown-unknown --opt z
-BLOOD_CALLS=off blood build bl_req.root -o target/requiem.wasm --emit cdylib --target wasm32-unknown-unknown --opt z
-BLOOD_CALLS=off blood build bl_site.main -o target/site-build
-./target/site-build target/dist
-```
+- `examples/blood-lang/app/ex_hero.blood` — Denplayer hero island (shader, tabs, copy, audio).
+- `examples/blood-lang/site/main.blood` — static site builder, home page, editorial bands, SEO/JSON-LD.
+- `assets/css/denplayer.css` — Denplayer overlay on the ink sheet system.
+- `assets/public/logo.png` — Denplayer logo.
+- `assets/public/llms.txt` — community overview.
+- `.blood-web/` — pinned `anomalyco/blood-web` v1 packages (`web`, `web_build`).
 
-`target/dist` contains the static site. Serve it with any static server, e.g. `python3 -m http.server 4173 --directory target/dist`.
-Bun builds the v1 `js/blood-*.min.js` runtime files if missing (`bun build js/blood-dom.js --minify --outfile js/blood-dom.min.js`, same for `canvas2d`, `gpu`, `audio`, `worker`, `worklet`).
+## Statistics
 
-## Assets
-
-Full site CSS, fonts, and public assets are mirrored in `assets/` (from `anomalyco/blood/site`), so `dev.sh` builds the complete styled website without an external checkout.
+The numbers on the site (50+ members, 3 tracks, 14-day sprints, 40% AI / 33% game / 27% blockchain) are **illustrative launch placeholders** until the live member/project registry is connected. Replace the constants in `examples/blood-lang/site/main.blood`.

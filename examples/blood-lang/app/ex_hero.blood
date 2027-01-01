@@ -1,5 +1,5 @@
-/// Hero exhibit: exact blood-lang.org hero header with ink-field shader, corner bar,
-/// lockup, stamps, agent/terminal tabs, copy command and sound toggle.
+/// Denplayer hero: live ink-water WebGL2 shader, pointer ripples, lockup,
+/// community tabs (join / build), copy-to-clipboard stamp, and sound toggle.
 namespace bl_app
 
 pub struct HeroState {
@@ -21,10 +21,6 @@ pub struct HeroState {
     pub visible: bool
     pub hidden: bool
     pub reduced: bool
-    pub kawaii: bool
-    pub groove_on: bool
-    pub groove_label: str
-    pub dance: DanceClock
     pub animating: bool
     pub raf_on: bool
     pub gpu_init: bool
@@ -41,14 +37,13 @@ pub enum HeroMsg {
 
 pub fn hero_new(init: str) -> HeroState {
     let first = init.trim()
-    let tab = if first == "terminal" { 1u32 } else { 0u32 }
+    let tab = if first == "build" { 1u32 } else { 0u32 }
     HeroState {
         w: 1280.0, h: 779.0, dpr: 1.0, time: 0.0,
         ptr_x: 0.5, ptr_y: 0.5, has_ptr: false, stir: 0.0,
         ripple_x: 0.5, ripple_y: 0.5, ripple_age: 0.0, ripple_strength: 0.0,
         tab: tab, copied: 0u32, muted: false,
         visible: true, hidden: false, reduced: false,
-        kawaii: false, groove_on: false, groove_label: "", dance: DanceClock.new(),
         animating: true, raf_on: false, gpu_init: false,
     }
 }
@@ -172,54 +167,26 @@ pub fn hero_notify(mut s: HeroState, kind: u32, req_id: u32, payload: str, mut c
         return false
     }
     if kind == web.HOST_MEDIA.to_u32() {
-        s.reduced = payload.trim() == "1"
-        if s.reduced {
-            s.time = 40.0
-            s.stir = 0.0
-            s.ripple_strength = 0.0
-            s.has_ptr = false
-            hero_paint(mut s, mut cmds)
-        } else {
-            hero_wake(mut s, mut cmds)
-        }
+        if req_id == 3u32 { s.reduced = payload.trim() == "1" }
         return false
     }
     if kind == web.HOST_VISIBILITY_CHANGE.to_u32() {
-        s.hidden = payload.trim() == "0"
-        if !s.hidden {
-            hero_paint(mut s, mut cmds)
-            hero_wake(mut s, mut cmds)
-        }
+        s.hidden = payload.trim() == "hidden"
+        if !s.hidden { hero_wake(mut s, mut cmds) }
         return false
     }
     if kind == web.HOST_CUSTOM.to_u32() {
         let bm = web.BroadcastMsg.parse(payload)
         if bm.topic == "mute" {
-            let next = bm.data == "1"
+            let next = bm.data.trim() == "1"
             if next != s.muted {
                 s.muted = next
+                let a = web.AudioBuf.new()
+                a.set_muted(s.muted)
+                let ab = a.to_vec()
+                cmds.audio_bytes(ab.view_of())
                 return true
             }
-            return false
-        }
-        if bm.topic == "kawaii" {
-            let on = bm.data == "1"
-            if on != s.kawaii {
-                s.kawaii = on
-                return true
-            }
-            return false
-        }
-        if bm.topic == "groove" {
-            s.dance.on_groove(bm.data)
-            let on = s.dance.active
-            s.groove_on = on
-            let label = hero_groove_label(s)
-            if label != s.groove_label {
-                s.groove_label = label
-                return true
-            }
-            return false
         }
         return false
     }
@@ -258,12 +225,11 @@ pub fn hero_draw(s: HeroState, mut v: web.View<HeroMsg>) {
         hero_lockup(s, mut v)
         v.h1 { v =>
             v.class("bs-sr-only")
-            v.text("Blood: a stupidly fast language for building anything")
+            v.text("Denplayer — builder community in Padang")
         }
         v.div { v =>
             v.class("bs-hero-sub")
             hero_lead(mut v)
-            hero_warning(mut v)
             hero_install(s, mut v)
         }
     }
@@ -283,9 +249,17 @@ priv fn hero_ink_field(mut v: web.View<HeroMsg>) {
 priv fn hero_corner(s: HeroState, mut v: web.View<HeroMsg>) {
     v.div { v =>
         v.class("bs-corner")
-        v.a("./changelog.html") { v =>
+        v.a("#stats") { v =>
             v.class("bs-corner-btn bs-corner-link")
-            v.text("changelog")
+            v.text("stats")
+        }
+        v.span { v =>
+            v.class("bs-corner-rule")
+            v.attr("aria-hidden", "true")
+        }
+        v.a("#manifesto") { v =>
+            v.class("bs-corner-btn bs-corner-link")
+            v.text("manifesto")
         }
         v.span { v =>
             v.class("bs-corner-rule")
@@ -321,23 +295,8 @@ priv fn hero_corner(s: HeroState, mut v: web.View<HeroMsg>) {
         v.span { v =>
             v.class("bs-corner-groove")
             v.attr("aria-hidden", "true")
-            if s.groove_on && s.groove_label.len() > 0u64 {
-                v.text(s.groove_label)
-            } else {
-                v.text("122")
-            }
+            v.text("50+")
         }
-    }
-}
-
-priv fn hero_groove_label(s: HeroState) -> str {
-    if !s.groove_on { return "" }
-    let song = s.dance.song.clone()
-    let act = s.dance.act.clone()
-    if act.len() > 0u64 {
-        "${song} · ${act} · ${s.dance.bar}"
-    } else {
-        "${song} · ${s.dance.bar}"
     }
 }
 
@@ -345,8 +304,7 @@ priv fn hero_lockup(s: HeroState, mut v: web.View<HeroMsg>) {
     v.div { v =>
         v.class("bs-lockup")
         v.id("bs-hero-wordmark")
-        if s.kawaii { v.attr("data-hemo-hidden", "1") }
-        let lstyle: str = if s.kawaii { "--bs-lockup-caps:3.695;visibility:hidden" } else { "--bs-lockup-caps:3.695" }
+        let lstyle: str = "--bs-lockup-caps:8.74"
         v.style_attr(lstyle)
         v.svg_el("svg", { v =>
             v.class("bs-lockup-drop")
@@ -358,21 +316,21 @@ priv fn hero_lockup(s: HeroState, mut v: web.View<HeroMsg>) {
         v.span { v =>
             v.class("bs-lockup-mark")
             v.attr("role", "img")
-            v.attr("aria-label", "Blood")
+            v.attr("aria-label", "DENPLAYER")
             v.svg_el("svg", { v =>
                 v.class("bs-lockup-word")
-                v.attr("viewBox", "16.266951347123424 0 969.9711443942965 347.19")
-                v.style_attr("aspect-ratio:969.9711443942965 / 347.19")
+                v.attr("viewBox", "0 0 1000 347.19")
+                v.style_attr("aspect-ratio:1000 / 347.19")
                 v.attr("preserveAspectRatio", "none")
                 v.attr("aria-hidden", "true")
                 v.svg_el("text", { v =>
                     v.attr("x", "0")
-                    v.attr("y", "347.19")
+                    v.attr("y", "332")
                     v.attr("textLength", "1000")
                     v.attr("lengthAdjust", "spacingAndGlyphs")
-                    v.attr("font-size", "404")
+                    v.attr("font-size", "310")
                     v.attr("fill", "currentColor")
-                    v.text("BLOOD")
+                    v.text("DENPLAYER")
                 })
             })
         }
@@ -383,27 +341,20 @@ priv fn hero_lead(mut v: web.View<HeroMsg>) {
     v.p { v =>
         v.class("bs-hero-lead")
         v.text("a ")
-        v.a("#bench") { v => v.class("bs-stamp"); v.text("stupidly fast") }
-        v.text(" language for building anything.")
-        v.br()
-        v.a("#borrowing") { v => v.class("bs-stamp"); v.text("memory-safe") }
-        v.text(" with ")
-        v.a("#effects") { v => v.class("bs-stamp"); v.text("typed effects") }
+        v.a("#tracks") { v => v.class("bs-stamp"); v.text("builder collective") }
+        v.text(" in ")
+        v.a("#padang") { v => v.class("bs-stamp"); v.text("padang") }
+        v.text(" shipping real products in ")
+        v.a("#tracks") { v => v.class("bs-stamp"); v.text("AI") }
+        v.text(", ")
+        v.a("#tracks") { v => v.class("bs-stamp"); v.text("blockchain") }
         v.text(" and ")
-        v.a("#verify") { v => v.class("bs-stamp"); v.text("built-in verification") }
+        v.a("#tracks") { v => v.class("bs-stamp"); v.text("games") }
         v.text(".")
         v.br()
-        v.text("no garbage collector. includes a ")
-        v.a("#ui") { v => v.class("bs-stamp"); v.text("native UI") }
-        v.text(" library.")
-    }
-}
-
-priv fn hero_warning(mut v: web.View<HeroMsg>) {
-    v.p { v =>
-        v.class("hero-warning")
-        v.strong { v => v.text("early pre-alpha.") }
-        v.text(" cryptography and TLS are unaudited. do not use them in production.")
+        v.text("50+ builders. weekly sprints. open collaboration. ")
+        v.a("#join") { v => v.class("bs-stamp"); v.text("join the room") }
+        v.text(".")
     }
 }
 
@@ -420,9 +371,9 @@ priv fn hero_tab_fs(s: HeroState) -> f32 {
 
 priv fn hero_install(s: HeroState, mut v: web.View<HeroMsg>) {
     let fs = hero_tab_fs(s)
-    let aw = hero_px(3.2 * fs)
-    let tl = hero_px(4.52 * fs)
-    let tr = hero_px(9.64 * fs)
+    let aw = hero_px(4.2 * fs)
+    let tl = hero_px(5.7 * fs)
+    let tr = hero_px(10.2 * fs)
     let bar_style = if s.tab == 0u32 {
         "--spot-l:0px;--spot-r:${aw}px"
     } else {
@@ -437,7 +388,7 @@ priv fn hero_install(s: HeroState, mut v: web.View<HeroMsg>) {
             v.div { v =>
                 v.class("bs-tabs")
                 v.attr("role", "tablist")
-                v.attr("aria-label", "Start with an agent or a terminal")
+                v.attr("aria-label", "Join Denplayer or start building")
                 v.attr("data-spot", "")
                 v.style_attr(bar_style)
                 v.button { v =>
@@ -447,7 +398,7 @@ priv fn hero_install(s: HeroState, mut v: web.View<HeroMsg>) {
                     if agent_on { v.attr("data-current", "") }
                     v.style_attr("--spot-o:0px")
                     v.on_click(.Tab(0u32))
-                    v.text("agent")
+                    v.text("join")
                 }
                 v.button { v =>
                     v.attr("role", "tab")
@@ -456,7 +407,7 @@ priv fn hero_install(s: HeroState, mut v: web.View<HeroMsg>) {
                     if !agent_on { v.attr("data-current", "") }
                     v.style_attr(term_style)
                     v.on_click(.Tab(1u32))
-                    v.text("terminal")
+                    v.text("build")
                 }
                 v.span { v =>
                     v.class("bs-spot-anchor")
@@ -490,19 +441,19 @@ priv fn hero_scene(s: HeroState, idx: u32, mut v: web.View<HeroMsg>) {
 }
 
 priv fn hero_command(s: HeroState, idx: u32, mut v: web.View<HeroMsg>) {
-    let is_agent = idx == 0u32
+    let is_join = idx == 0u32
     v.button { v =>
         v.type_attr("button")
         v.class("bs-command start-command")
-        v.attr("aria-label", if is_agent { "Copy the setup prompt for a coding agent" } else { "Copy the terminal commands" })
+        v.attr("aria-label", if is_join { "Copy the Denplayer join invite" } else { "Copy the builder kickoff prompt" })
         v.on_click(.CopyCmd)
         v.span { v =>
             v.class("start-lines")
             v.text("\n")
-            if is_agent {
-                hero_agent_line(mut v)
+            if is_join {
+                hero_join_lines(mut v)
             } else {
-                hero_terminal_lines(mut v)
+                hero_build_lines(mut v)
             }
         }
         v.span { v =>
@@ -539,79 +490,36 @@ priv fn hero_tilt(n: u32) -> str {
     else { "-2.4deg" }
 }
 
-priv fn hero_agent_url(mut v: web.View<HeroMsg>) {
-    v.span { v =>
-        v.class("start-url")
-        v.text("https://github.com/")
-        v.wbr()
-        v.text("anomalyco/")
-        v.wbr()
-        v.text("blood")
-    }
+priv fn hero_join_lines(mut v: web.View<HeroMsg>) {
+    v.span { v => v.class("start-line"); v.text("denplayer · padang builder community · 50+ members") }
+    v.text("\n")
+    v.span { v => v.class("start-line"); v.text("bring one thing you are building. leave with two collaborators.") }
+    v.text("\n")
+    v.span { v => v.class("start-line"); v.text("tracks: AI / blockchain / game  ·  weekly demo night") }
 }
 
-priv fn hero_agent_line(mut v: web.View<HeroMsg>) {
-    v.span { v =>
-        v.class("start-line")
-        v.text("Set up Blood from ")
-        hero_agent_url(mut v)
-        v.text(" and read its skill.")
-    }
-}
-
-priv fn hero_install_url(mut v: web.View<HeroMsg>) {
-    v.span { v =>
-        v.class("start-url")
-        v.text("https://github.com/")
-        v.wbr()
-        v.text("anomalyco/")
-        v.wbr()
-        v.text("blood/")
-        v.wbr()
-        v.text("raw/")
-        v.wbr()
-        v.text("HEAD/")
-        v.wbr()
-        v.text("tools/")
-        v.wbr()
-        v.text("install/")
-        v.wbr()
-        v.text("install.sh")
-    }
-}
-
-priv fn hero_terminal_lines(mut v: web.View<HeroMsg>) {
-    v.span { v =>
-        v.class("start-line")
-        v.text("curl -fsSLO ")
-        hero_install_url(mut v)
-        v.text(" &&")
-    }
+priv fn hero_build_lines(mut v: web.View<HeroMsg>) {
+    v.span { v => v.class("start-line"); v.text("pick a track: AI agents · on-chain systems · playable worlds") }
     v.text("\n")
-    v.span { v => v.class("start-line"); v.text("  sh install.sh") }
+    v.span { v => v.class("start-line"); v.text("ship a vertical slice in 14 days with a squad of 3") }
     v.text("\n")
-    v.span { v =>
-        v.class("start-line")
-        v.text("export PATH=\"$$HOME/.blood/bin:$$PATH\"")
-    }
-    v.text("\n")
-    v.span { v => v.class("start-line"); v.text("blood new hello && cd hello && blood test && blood run") }
+    v.span { v => v.class("start-line"); v.text("demo it live at the next Padang build night") }
 }
 
 priv fn hero_links(mut v: web.View<HeroMsg>) {
-    v.a("https://github.com/anomalyco/blood") { v =>
+    v.a("#stats") { v =>
         v.class("start-github")
-        v.text("GitHub ")
+        v.text("Community stats ")
         hero_out_arrow(mut v)
     }
-    v.a("https://discord.gg/blood-lang") { v =>
+    v.a("#tracks") { v =>
         v.class("start-github")
-        v.text("Discord ")
+        v.text("Tracks ")
         hero_out_arrow(mut v)
     }
-    v.a("https://github.com/anomalyco/blood/blob/HEAD/editors/README.md") { v =>
+    v.a("#manifesto") { v =>
         v.class("start-github")
-        v.text("Editors ")
+        v.text("Manifesto ")
         hero_out_arrow(mut v)
     }
 }
@@ -639,9 +547,9 @@ priv fn hero_out_arrow(mut v: web.View<HeroMsg>) {
 
 priv fn hero_cmd_text(tab: u32) -> str {
     if tab == 0u32 {
-        "Set up Blood from https://github.com/anomalyco/blood and read its skill."
+        "denplayer · padang builder community · 50+ members\nbring one thing you are building. leave with two collaborators.\ntracks: AI / blockchain / game · weekly demo night"
     } else {
-        "curl -fsSLO https://github.com/anomalyco/blood/raw/HEAD/tools/install/install.sh &&\n  sh install.sh\nexport PATH=\"$$HOME/.blood/bin:$$PATH\"\nblood new hello && cd hello && blood test && blood run"
+        "pick a track: AI agents · on-chain systems · playable worlds\nship a vertical slice in 14 days with a squad of 3\ndemo it live at the next Padang build night"
     }
 }
 
@@ -683,7 +591,7 @@ priv fn hero_drop_pos(s: HeroState) -> (f32, f32) {
     let g = std.f32.min(48.0, std.f32.max(16.0, w * 0.04))
     let content_w = std.f32.min(w - 2.0 * g, 1200.0)
     let content_x = (w - content_w) * 0.5
-    let cap = std.f32.min(48.0, content_w / 3.695)
+    let cap = std.f32.min(48.0, content_w / 8.74)
     let drop_w = cap * 316.0 / 450.54
     let dx = content_x + drop_w * 0.5
     let pad_top = std.f32.min(120.0, std.f32.max(56.0, w * 0.07))
