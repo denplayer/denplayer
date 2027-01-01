@@ -26,3 +26,7 @@ BLOOD_CALLS=off blood build bl_site.main -o target/site-build
 
 `target/dist` contains the static site. Serve it with any static server, e.g. `python3 -m http.server 4173 --directory target/dist`.
 Bun builds the v1 `js/blood-*.min.js` runtime files if missing (`bun build js/blood-dom.js --minify --outfile js/blood-dom.min.js`, same for `canvas2d`, `gpu`, `audio`, `worker`, `worklet`).
+
+## Assets
+
+Full site CSS, fonts, and public assets are mirrored in `assets/` (from `anomalyco/blood/site`), so `dev.sh` builds the complete styled website without an external checkout.

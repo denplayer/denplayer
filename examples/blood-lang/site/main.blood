@@ -192,7 +192,7 @@ priv fn not_found_page(css_url: str) -> web.Document {
 }
 
 priv fn site_home_css_sources(blood_repo: str) -> Vec<str> {
-    let base = "$blood_repo/site"
+    let base = "assets/css"
     let out: Vec<str> = []
     out.push("$base/Source.css")
     out.push("$base/Ui.css")
@@ -206,8 +206,8 @@ priv fn site_home_css_sources(blood_repo: str) -> Vec<str> {
     out.push("$base/Borrowing.css")
     out.push("$base/Search.css")
     out.push("$base/Incremental.css")
-    out.push("$base/vendor/landing-base/src/landing/sims.css")
-    out.push("$base/vendor/landing-base/src/landing/landing.css")
+    out.push("$base/sims.css")
+    out.push("$base/landing.css")
     out.push("$base/home-preview.css")
     out.push("$base/Kawaii.css")
     out
@@ -231,13 +231,11 @@ priv fn site_rewrite_css(css: str) -> str {
 priv fn site_bundle_home_css(blood_repo: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
     let fallback_raw = std.sys.Fs.read("examples/blood-lang/site/styles.css")?
     let fallback = std.text.from_utf8_lossy(fallback_raw.view_of())
-    if blood_repo.is_empty() { return fallback }
-    let root = "$blood_repo/site"
-    if !std.sys.Fs.exists("$root/vendor/landing-base/src/landing/landing.css")? { return fallback }
     let sources = site_home_css_sources(blood_repo)
     let out = std.bytes.Bytes.new()
     for i in 0..sources.len() {
-        if i > 0u64 { out.push_byte('\n') }
+        if !std.sys.Fs.exists(sources[i])? { continue }
+        if out.len() > 0u64 { out.push_byte('\n') }
         let raw_css = std.sys.Fs.read(sources[i])?
         let css_text = std.text.from_utf8_lossy(raw_css.view_of())
         out.push_str(site_rewrite_css(css_text))
@@ -247,14 +245,14 @@ priv fn site_bundle_home_css(blood_repo: str) -> str needs { std.sys.Fs } fails 
         let raw_compat = std.sys.Fs.read("examples/blood-lang/site/compat.css")?
         out.push_str(std.text.from_utf8_lossy(raw_compat.view_of()))
     }
+    if out.len() == 0u64 { return fallback }
     std.text.from_utf8_lossy(out.view_of())
 }
 
 priv fn site_bundle_changelog_css(blood_repo: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
     let fallback_raw = std.sys.Fs.read("examples/blood-lang/site/styles.css")?
     let fallback = std.text.from_utf8_lossy(fallback_raw.view_of())
-    if blood_repo.is_empty() { return fallback }
-    let path = "$blood_repo/site/changelog.css"
+    let path = "assets/css/changelog.css"
     if !std.sys.Fs.exists(path)? { return fallback }
     let raw_css = std.sys.Fs.read(path)?
     site_rewrite_css(std.text.from_utf8_lossy(raw_css.view_of()))
@@ -293,19 +291,17 @@ priv fn site_copy_blood_assets(
     mut site: web_build.Site,
     blood_repo: str,
 ) -> () needs { std.sys.Fs } fails { std.sys.IoError } {
-    if blood_repo.is_empty() { return }
-    let root = "$blood_repo/site"
-    if !std.sys.Fs.exists(root)? { return }
-    site_copy_fonts(mut site, "$root/vendor/landing-base/public/fonts", "fonts/")?
-    site_copy_fonts(mut site, "$root/vendor/landing-base/public/audio", "audio/")?
-    site_copy_fonts(mut site, "$root/vendor/landing-base/public/stickers/hemo", "stickers/hemo/")?
+    let root = "assets"
+    site_copy_fonts(mut site, "$root/fonts", "fonts/")?
+    site_copy_fonts(mut site, "$root/audio", "audio/")?
+    site_copy_fonts(mut site, "$root/stickers/hemo", "stickers/hemo/")?
     site_copy_if_exists(mut site, "favicon.svg", "$root/public/favicon.svg")?
     site_copy_if_exists(mut site, "favicon-32.png", "$root/public/favicon-32.png")?
     site_copy_if_exists(mut site, "apple-touch-icon.png", "$root/public/apple-touch-icon.png")?
     site_copy_if_exists(mut site, "icon-512.png", "$root/public/icon-512.png")?
-    site_copy_if_exists(mut site, "card.png", "$root/card.png")?
-    site_copy_if_exists(mut site, "beat-still.png", "$root/beat-still.png")?
-    site_copy_if_exists(mut site, "footer-signature.svg", "$root/vendor/landing-base/public/footer-signature.svg")?
+    site_copy_if_exists(mut site, "card.png", "$root/public/card.png")?
+    site_copy_if_exists(mut site, "beat-still.png", "$root/public/beat-still.png")?
+    site_copy_if_exists(mut site, "footer-signature.svg", "$root/public/footer-signature.svg")?
 }
 
 priv fn site_llms_fallback() -> str {
@@ -313,11 +309,9 @@ priv fn site_llms_fallback() -> str {
 }
 
 priv fn site_llms_text(blood_repo: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
-    if !blood_repo.is_empty() {
-        let path = "$blood_repo/site/llms.txt"
-        if std.sys.Fs.exists(path)? {
-            let raw = std.sys.Fs.read(path)?; return std.text.from_utf8_lossy(raw.view_of())
-        }
+    let path = "assets/public/llms.txt"
+    if std.sys.Fs.exists(path)? {
+        let raw = std.sys.Fs.read(path)?; return std.text.from_utf8_lossy(raw.view_of())
     }
     site_llms_fallback()
 }
@@ -397,8 +391,7 @@ priv fn site_run_build() -> bool needs { std.sys.Fs, std.sys.Stdio, std.sys.Env 
     site.add_raw_file("server/blood-worker.js", "js/blood-worker.min.js")?
     site.add_raw("server/README.txt", site_server_readme())
 
-    let releases_dir = if blood_repo.is_empty() { "" } else { "$blood_repo/releases" }
-    let releases = load_releases(releases_dir)?
+    let releases = load_releases("")?
 
     site.add_page(
         "/",
