@@ -2,7 +2,7 @@
 
 Community website for **Denplayer** — 50+ builders in Padang, Sumatera Barat, Indonesia shipping projects across **AI**, **blockchain**, and **games**.
 
-Written in Blood (`0.0.28`) on the local `.blood-web/` toolchain, with a printed-sheet ink visual system (WebGL2 ink-water hero, grain, rough-edge stamps) and 13 live interactive islands. All public copy is Denplayer-focused English; the Blood toolchain is build-time only and never mentioned on the site.
+Written in Blood (`0.0.28`) on the local `.blood-web/` toolchain, with a printed-sheet ink visual system and 13 live interactive islands. The full-viewport hero is a playable WebGL2 ink-fluid stage: move to stir, click to splash, hold to pull, auto-splashes, embers, splash/pause controls. All public copy is Denplayer-focused English; the Blood toolchain is build-time only and never mentioned on the site.
 
 ## Run
 
