@@ -124,6 +124,13 @@ priv fn dn_manifesto_line(mut v: web.View<web.NoMsg>, title: str, body: str) {
     }
 }
 
+priv fn dn_marquee_row(mut v: web.View<web.NoMsg>) {
+    let items: Vec<str> = ["AI", "BLOCKCHAIN", "GAME", "PADANG", "50+ BUILDERS", "SHIP WEEKLY", "DEMO NIGHT"]
+    for i in 0..items.len() {
+        v.span { v => v.text(items[i].clone()) }
+    }
+}
+
 priv fn home_page(
     css_url: str,
     canvas2d_url: str,
@@ -153,6 +160,16 @@ priv fn home_page(
                 v.main_el { v =>
                     v.class("bs-wide-main")
                     site_home_islands(page_wasm.clone(), mut v)
+
+                    v.div { v =>
+                        v.class("dn-marquee")
+                        v.aria_hidden()
+                        v.div { v =>
+                            v.class("dn-marquee-track")
+                            dn_marquee_row(mut v)
+                            dn_marquee_row(mut v)
+                        }
+                    }
 
                     // ── 01 · STATS ─────────────────────────────────────────────
                     v.section { v =>
