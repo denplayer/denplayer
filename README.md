@@ -2,7 +2,14 @@
 
 Blood-language static website (`examples/blood-lang`, the blood-lang.org snapshot), built with the pinned `anomalyco/blood-web` v1 toolchain in `.blood-web/`.
 
-## Build & run
+## Run
+
+```sh
+./dev.sh          # build + serve on http://127.0.0.1:4173
+./dev.sh 8080     # custom port
+```
+
+## Manual build
 
 Requires Blood `0.0.28` (`blood` on `PATH`) and `wasm-ld` (`brew install lld` on macOS).
 
