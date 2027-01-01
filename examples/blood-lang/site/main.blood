@@ -62,6 +62,18 @@ priv fn site_spec(name: str, page_wasm: str, trigger: web.IslandTrigger) -> web.
 
 priv fn site_home_islands(page_wasm: str, mut v: web.View<web.NoMsg>) {
     v.island_of<web.NoMsg, bl_app.HeroState, bl_app.HeroMsg>(site_spec("hero", page_wasm, .Load), bl_app.hero_new, bl_app.hero_draw)
+    v.island_of<web.NoMsg, bl_app.BenchState, bl_app.BenchMsg>(site_spec("bench", page_wasm, .Load), bl_app.bench_new, bl_app.bench_draw)
+    v.island_of<web.NoMsg, bl_app.DerivesState, bl_app.DerivesMsg>(site_spec("derives", page_wasm, .Visible), bl_app.derives_new, bl_app.derives_draw)
+    v.island_of<web.NoMsg, bl_app.VerifyState, bl_app.VerifyMsg>(site_spec("verify", page_wasm, .Visible), bl_app.verify_new, bl_app.verify_draw)
+    v.island_of<web.NoMsg, bl_app.BeatState, bl_app.BeatMsg>(site_spec("ui", page_wasm, .Visible), bl_app.beat_new, bl_app.beat_draw)
+    v.island_of<web.NoMsg, bl_app.ShrinkState, bl_app.ShrinkMsg>(site_spec("shrinking", page_wasm, .Visible), bl_app.shrink_new, bl_app.shrink_draw)
+    v.island_of<web.NoMsg, bl_app.EffectsState, bl_app.EffectsMsg>(site_spec("effects", page_wasm, .Visible), bl_app.effects_new, bl_app.effects_draw)
+    v.island_of<web.NoMsg, bl_app.IncrState, bl_app.IncrMsg>(site_spec("incr", page_wasm, .Visible), bl_app.incr_new, bl_app.incr_draw)
+    v.island_of<web.NoMsg, bl_app.RefineState, bl_app.RefineMsg>(site_spec("refinements", page_wasm, .Visible), bl_app.refine_new, bl_app.refine_draw)
+    v.island_of<web.NoMsg, bl_app.FinaleState, bl_app.FinaleMsg>(site_spec("finale", page_wasm, .Visible), bl_app.finale_new, bl_app.finale_draw)
+    v.island_of<web.NoMsg, bl_app.BorrowState, bl_app.BorrowMsg>(site_spec("borrowing", page_wasm, .Visible), bl_app.borrow_new, bl_app.borrow_draw)
+    v.island_of<web.NoMsg, bl_app.ConcState, bl_app.ConcMsg>(site_spec("concurrency", page_wasm, .Visible), bl_app.conc_new, bl_app.conc_draw)
+    v.island_of<web.NoMsg, bl_app.SafetyState, bl_app.SafetyMsg>(site_spec("safety", page_wasm, .Visible), bl_app.safety_new, bl_app.safety_draw)
 }
 
 priv fn dn_stat(mut v: web.View<web.NoMsg>, num: str, label: str, sub: str) {
