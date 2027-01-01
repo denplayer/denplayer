@@ -31,6 +31,15 @@ pub struct HeroState {
     pub pulse2_y: f32
     pub pulse2_age: f32
     pub pulse2_strength: f32
+    pub hand_x: f32
+    pub hand_y: f32
+    pub hand_dx: f32
+    pub hand_dy: f32
+    pub held: bool
+    pub held_ms: f32
+    pub drag_id: u32
+    pub fluid_ready: bool
+    pub blob: [f32; 128]
 }
 
 @derive(Copy, Eq, Show)
@@ -44,6 +53,13 @@ pub enum HeroMsg {
     ToggleMute
     Splash
     TogglePlay
+    FluidEnter
+    FluidMove
+    FluidDown
+    FluidUp
+    FluidCancel
+    FluidKey
+    FluidBlur
 }
 
 pub fn hero_new(init: str) -> HeroState {
@@ -58,11 +74,14 @@ pub fn hero_new(init: str) -> HeroState {
         animating: true, raf_on: false, gpu_init: false, splash: 0u32,
         hold: false, playing: true,
         pulse2_x: 0.5, pulse2_y: 0.5, pulse2_age: 0.0, pulse2_strength: 0.0,
+        hand_x: 448.0, hand_y: 208.0, hand_dx: 0.0, hand_dy: 0.0,
+        held: false, held_ms: 0.0, drag_id: 0u32, fluid_ready: false, blob: [0.0; 128],
     }
 }
 
 pub fn hero_init(mut s: HeroState, mut cmds: web.Cmds<HeroMsg>) {
     cmds.observe_resize(1u32, "#cv-hero-gl")
+    cmds.observe_resize(5u32, "#hero-fluid")
     cmds.observe_visible(2u32, "#top")
     cmds.match_media(3u32, "(prefers-reduced-motion: reduce)")
     cmds.subscribe(4u32, "visibility")
@@ -126,6 +145,7 @@ pub fn hero_on(mut s: HeroState, move msg: HeroMsg, ev: web.Event, mut cmds: web
             }
         }
         .CopyCmd => {
+            hero_fluid_splash(mut s)
             cmds.clipboard_write(hero_cmd_text(s.tab))
             s.copied += 1u32
             cmds.timeout(30u32, 1600u32)
@@ -150,6 +170,7 @@ pub fn hero_on(mut s: HeroState, move msg: HeroMsg, ev: web.Event, mut cmds: web
             changed = true
         }
         .Splash => {
+            hero_fluid_splash(mut s)
             if !s.reduced {
                 let k = s.splash % 5u32
                 s.splash += 1u32
@@ -172,6 +193,48 @@ pub fn hero_on(mut s: HeroState, move msg: HeroMsg, ev: web.Event, mut cmds: web
             s.animating = s.playing
             if s.playing { hero_wake(mut s, mut cmds) }
             changed = true
+        }
+        .FluidEnter => {
+            if !s.reduced { hero_fluid_pointer(mut s, ev.value, true) }
+        }
+        .FluidMove => {
+            if !s.reduced { hero_fluid_pointer(mut s, ev.value, false) }
+        }
+        .FluidDown => {
+            if !s.reduced {
+                hero_fluid_pointer(mut s, ev.value, true)
+                s.held = true
+                s.held_ms = 0.0
+                let pe = web.PointerEvent.parse(ev.value)
+                s.drag_id = pe.pointer_id
+                if pe.pointer_id != 0u32 { cmds.pointer_capture_sel("#hero-fluid", pe.pointer_id, true) }
+                hero_fluid_splash(mut s)
+                hero_wake(mut s, mut cmds)
+            }
+            changed = true
+        }
+        .FluidUp => {
+            let pe = web.PointerEvent.parse(ev.value)
+            if s.held && pe.pointer_id == s.drag_id {
+                s.held = false
+                if pe.pointer_id != 0u32 { cmds.pointer_capture_sel("#hero-fluid", pe.pointer_id, false) }
+            }
+        }
+        .FluidCancel => {
+            s.held = false
+        }
+        .FluidKey => {
+            let ke = web.KeyEvent.parse(ev.value)
+            let dx: f32 = if ke.key == "ArrowLeft" { -18.0 } else if ke.key == "ArrowRight" { 18.0 } else { 0.0 }
+            let dy: f32 = if ke.key == "ArrowUp" { -18.0 } else if ke.key == "ArrowDown" { 18.0 } else { 0.0 }
+            s.hand_dx = std.f32.min(40.0, std.f32.max(-40.0, s.hand_dx + dx))
+            s.hand_dy = std.f32.min(40.0, std.f32.max(-40.0, s.hand_dy + dy))
+            if ke.key == " " { hero_fluid_splash(mut s) }
+            hero_wake(mut s, mut cmds)
+            changed = true
+        }
+        .FluidBlur => {
+            s.held = false
         }
         .ToggleMute => {
             s.muted = !s.muted
@@ -213,6 +276,7 @@ pub fn hero_notify(mut s: HeroState, kind: u32, req_id: u32, payload: str, mut c
                 s.pulse2_age = 0.12
                 s.pulse2_strength = 1.0
                 s.stir = 1.0
+                hero_fluid_splash(mut s)
                 hero_paint(mut s, mut cmds)
                 hero_wake(mut s, mut cmds)
             }
@@ -225,6 +289,12 @@ pub fn hero_notify(mut s: HeroState, kind: u32, req_id: u32, payload: str, mut c
         let nw = std.f32.max(100.0, r.width.to_f32())
         let nh = std.f32.max(80.0, r.height.to_f32())
         let nd = std.f32.min(2.0, std.f32.max(1.0, r.dpr.to_f32()))
+        if req_id == 5u32 {
+            s.hand_x = std.f32.min(896.0, std.f32.max(0.0, nw / 1440.0 * 896.0))
+            s.hand_y = std.f32.min(416.0, std.f32.max(0.0, nh / 900.0 * 416.0))
+            hero_paint(mut s, mut cmds)
+            return false
+        }
         let widened = nw != s.w
         s.w = nw
         s.h = nh
@@ -286,6 +356,7 @@ pub fn hero_notify(mut s: HeroState, kind: u32, req_id: u32, payload: str, mut c
                 s.pulse2_age += dt
                 if s.pulse2_age >= 2.5 { s.pulse2_strength = 0.0 }
             }
+            hero_fluid_step(mut s, dt)
             hero_paint(mut s, mut cmds)
             hero_wake(mut s, mut cmds)
         }
@@ -378,6 +449,23 @@ priv fn hero_ink_field(mut v: web.View<HeroMsg>) {
         v.canvas { v =>
             v.id("cv-hero-gl")
             v.attr("data-shown", "")
+        }
+    }
+    v.div { v =>
+        v.class("dn-hero-fluid")
+        v.canvas { v =>
+            v.id("hero-fluid")
+            v.class("liquid dn-hero-liquid")
+            v.tabindex("0")
+            v.role("img")
+            v.aria_label("interactive liquid metaball background. click to splash, hold to pull.")
+            v.on_pointer_enter(.FluidEnter)
+            v.on_pointer_move(.FluidMove)
+            v.on_pointer_down(.FluidDown)
+            v.on_pointer_up(.FluidUp)
+            v.on_pointer_cancel(.FluidCancel)
+            v.on_keydown(.FluidKey)
+            v.on_blur(.FluidBlur)
         }
     }
 }
@@ -714,6 +802,10 @@ priv fn hero_paint(mut s: HeroState, mut cmds: web.Cmds<HeroMsg>) {
     hero_draw_gpu(mut s, mut g)
     let gb = g.to_vec()
     cmds.gpu_bytes("#cv-hero-gl", gb.view_of())
+    let fg = web.GpuBuf.new()
+    hero_draw_fluid(mut s, mut fg)
+    let fb = fg.to_vec()
+    cmds.gpu_bytes("#hero-fluid", fb.view_of())
 }
 
 priv fn hero_emerge(t: f32) -> f32 {
@@ -806,4 +898,64 @@ priv fn hero_frag_glsl() -> str {
   col += vec3(240.0, 52.0, 74.0) / 255.0 * clamp(ember, 0.0, 1.0) * (0.35 + 0.65 * dens);
   col += vec3(150.0, 30.0, 48.0) / 255.0 * holdv * 0.55;
   float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));\n  col += (ign - 0.5) / 255.0 * smoothstep(0.0, 0.04, dens);\n  fragColor = vec4(col, 1.0);\n}"
+}
+
+// ── Hero liquid metaball background ──────────────────────────────────────────
+priv fn hero_wave(a: f32) -> f32 {
+    let t = a * 0.15915494 + 0.5
+    let p = t - std.f32.floor(t) - 0.5
+    let y = p * (8.0 - 16.0 * std.f32.abs(p))
+    y * (0.775 + 0.225 * std.f32.abs(y))
+}
+
+priv fn hero_fluid_pointer(mut s: HeroState, value: str, enter: bool) {
+    let pe = web.PointerEvent.parse(value)
+    let rw = if pe.width > 1.0 { pe.width.to_f32() } else if s.w > 1.0 { s.w } else { 1440.0 }
+    let rh = if pe.height > 1.0 { pe.height.to_f32() } else if s.h > 1.0 { s.h } else { 779.0 }
+    let u: f32 = pe.x.to_f32() / rw * 896.0
+    let v: f32 = pe.y.to_f32() / rh * 416.0
+    let nx = std.f32.min(896.0, std.f32.max(0.0, u))
+    let ny = std.f32.min(416.0, std.f32.max(0.0, v))
+    if enter || !s.has_ptr {
+        s.hand_x = nx; s.hand_y = ny
+    } else {
+        s.hand_dx = std.f32.min(40.0, std.f32.max(-40.0, s.hand_dx + (nx - s.hand_x)))
+        s.hand_dy = std.f32.min(40.0, std.f32.max(-40.0, s.hand_dy + (ny - s.hand_y)))
+        s.hand_x = nx; s.hand_y = ny
+    }
+    s.has_ptr = true
+}
+
+priv fn hero_fluid_splash(mut s: HeroState) {
+    s.hand_dx = std.f32.min(40.0, std.f32.max(-40.0, s.hand_dx + 18.0))
+    s.hand_dy = std.f32.min(40.0, std.f32.max(-40.0, s.hand_dy - 14.0))
+    s.stir = 1.0
+}
+
+priv fn hero_fluid_step(mut s: HeroState, dt: f32) {
+    if s.held { s.held_ms += dt * 1000.0 }
+    else { s.held_ms = std.f32.max(0.0, s.held_ms - dt * 1000.0) }
+    s.hand_dx *= std.f32.exp(-2.8 * dt)
+    s.hand_dy *= std.f32.exp(-2.8 * dt)
+    s.hand_x = std.f32.min(896.0, std.f32.max(0.0, s.hand_x + s.hand_dx * dt * 12.0))
+    s.hand_y = std.f32.min(416.0, std.f32.max(0.0, s.hand_y + s.hand_dy * dt * 12.0))
+}
+
+priv fn hero_draw_fluid(mut s: HeroState, mut g: web.GpuBuf) {
+    g.resize(s.w, s.h, s.dpr * 0.75)
+    if !s.fluid_ready {
+        g.create_frag_program(2u32, hero_fluid_glsl())
+        s.fluid_ready = true
+    }
+    g.use_program(2u32)
+    g.uniform_2f("u_res", s.w, s.h)
+    g.uniform_1f("u_time", s.time)
+    g.uniform_1f("u_stir", if s.reduced { 0.0 } else { s.stir })
+    g.uniform_1f("u_hold", if s.held { 1.0 } else { 0.0 })
+    g.uniform_2f("u_hand", s.hand_x, s.hand_y)
+    g.draw_fullscreen()
+}
+
+priv fn hero_fluid_glsl() -> str {
+    "#version 300 es\nprecision highp float;\nin vec2 v_uv;\nout vec4 color;\nuniform vec2 u_res;\nuniform float u_time;\nuniform float u_stir;\nuniform float u_hold;\nuniform vec2 u_hand;\nfloat hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }\nfloat wave(float a){ float t=a*0.15915494+0.5; float p=t-floor(t)-0.5; float y=p*(8.0-16.0*abs(p)); return y*(0.775+0.225*abs(y)); }\nvoid main(){\n  float sc=max(u_res.x/896.0,u_res.y/416.0);\n  vec2 px=(vec2(v_uv.x,1.0-v_uv.y)-0.5)*u_res/sc+vec2(448.0,208.0);\n  float t=u_time;\n  float stir=u_stir;\n  float f=0.0;\n  float glow=0.0;\n  for(int i=0;i<18;i++){\n    float k=float(i);\n    float ang=k*0.72+t*(0.22+0.06*wave(k*3.1));\n    float rad=42.0+130.0*wave(k*0.53+t*0.06)+28.0*stir;\n    vec2 c=vec2(448.0+90.0*wave(t*0.09),208.0+42.0*wave(t*0.07+1.3));\n    vec2 b=c+vec2(rad*wave(ang),rad*0.52*wave(ang+1.570796));\n    float br=(26.0+34.0*abs(wave(k*1.7+0.4)))*1.44;\n    vec2 d=px-b; float q=1.0-dot(d,d)/max(br*br,1.0);\n    if(q>0.0){float q2=q*q; f+=q2*q; glow+=q2;}\n  }\n  for(int j=0;j<6;j++){\n    float k=float(j);\n    float ang=k*2.4+t*(0.4+0.12*wave(k*5.1));\n    float rad=190.0+95.0*wave(k*2.3+t*0.28);\n    vec2 c=vec2(448.0+90.0*wave(t*0.09),208.0+42.0*wave(t*0.07+1.3));\n    vec2 b=c+vec2(rad*wave(ang),rad*0.55*wave(ang+1.570796));\n    float br=(4.5+7.0*abs(wave(k*2.37+0.4)))*1.44;\n    vec2 d=px-b; float q=1.0-dot(d,d)/max(br*br,1.0);\n    if(q>0.0){float q2=q*q; f+=q2*q; glow+=q2*0.6;}\n  }\n  vec2 hd=px-u_hand; float hr=(20.0+44.0*u_hold+18.0*stir)*1.44;\n  float hq=1.0-dot(hd,hd)/max(hr*hr,1.0);\n  if(hq>0.0){float q2=hq*hq; f+=q2*hq*0.65; glow+=q2;}\n  float a=clamp((f-0.14)*1.15,0.0,1.0);\n  float wet=smoothstep(0.02,0.34,a);\n  float edge=smoothstep(0.0,0.5,a)-smoothstep(0.55,1.0,a);\n  vec3 deep=vec3(0.72,0.04,0.12);\n  vec3 shine=vec3(1.0,0.48,0.56);\n  vec3 col=mix(deep,shine,clamp(edge*0.75+glow*0.12,0.0,1.0));\n  col*=wet;\n  float dust=step(0.9975,hash(floor(px/2.2)));\n  col+=vec3(0.85,0.18,0.28)*dust*0.35;\n  float alpha=clamp(wet*0.86+dust*0.2,0.0,1.0);\n  color=vec4(col,alpha);\n}"
 }
