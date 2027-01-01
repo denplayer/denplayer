@@ -424,8 +424,8 @@ priv fn borrow_tab_btn(active: bool, idx: u32, label: str, mut v: web.View<Borro
 
 priv fn borrow_rail(mut v: web.View<BorrowMsg>) {
     v.div { v =>
-        v.class("bs-rail"); v.h2 { v => v.text("tanpa anotasi lifetime") }
-        v.p { v => v.text("infrastruktur AI yang aman: kompiler memastikan view pinjaman tidak hidup lebih lama dari nilainya.") }
+        v.class("bs-rail"); v.h2 { v => v.text("no lifetime annotations") }
+        v.p { v => v.text("safe AI infrastructure: the compiler proves a borrowed view cannot outlive the value it borrows.") }
     }
 }
 
@@ -585,7 +585,7 @@ priv fn borrow_compare(s: BorrowState, mut v: web.View<BorrowMsg>) {
                 }
                 v.p { v =>
                     v.class("loan-error"); v.role("status"); v.strong { v => v.text("error:") }
-                    v.text(" tidak bisa mengubah atau memindahkan `name` saat view `best` meminjamnya")
+                    v.text(" cannot mutate or move `name` while view `best` borrows it")
                 }
             }
         }
@@ -604,18 +604,18 @@ pub fn borrow_draw(s: BorrowState, mut v: web.View<BorrowMsg>) {
         v.id("borrowing"); v.class("bs-band"); borrow_rail(mut v); v.div { v =>
             v.class("bs-body bs-explain"); v.div { v =>
                 v.class("bs-charts-head bs-charts-head-only demo-head"); v.div { v =>
-                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Pemeriksaan pinjaman"); v.bool_attr("data-spot", true); borrow_tab_btn(s.tab == 0u32, 0u32, "borrow", mut v)
+                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Borrow checking"); v.bool_attr("data-spot", true); borrow_tab_btn(s.tab == 0u32, 0u32, "borrow", mut v)
                     borrow_tab_btn(s.tab == 1u32, 1u32, "move too soon", mut v); v.span { v =>
                         v.class("bs-spot-anchor"); v.aria_hidden(); v.bool_attr("hidden", true)
                     }
                 }
                 v.span { v =>
-                    v.class("sim-replay loan-swap"); v.aria_hidden(); v.on_click(.Swap); v.text("tukar ↕")
+                    v.class("sim-replay loan-swap"); v.aria_hidden(); v.on_click(.Swap); v.text("swap ↕")
                 }
             }
             v.p { v =>
-                v.class("try"); v.text("longer mengembalikan view dari string terpanjang. "); v.span { v =>
-                    v.class("try-act"); v.text("tukar inputnya.")
+                v.class("try"); v.text("longer returns a view of the longer string. "); v.span { v =>
+                    v.class("try-act"); v.text("swap the inputs.")
                 }
             }
             v.button { v =>

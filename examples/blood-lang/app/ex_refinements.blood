@@ -249,22 +249,22 @@ pub fn refine_draw(s: RefineState, mut v: web.View<RefineMsg>) {
         v.class("bs-band")
         v.div { v =>
             v.class("bs-rail")
-            v.h2 { v => v.text("tipe terbatasi") }
+            v.h2 { v => v.text("refinement types") }
             v.p { v =>
                 v.code { v => v.text("where") }
-                v.text(" memvalidasi data smart contract: batas nilai ditolak kompiler bila di luar aturan.")
+                v.text(" validates smart contract data: the compiler rejects any value outside the rule.")
             }
             v.p { v =>
                 v.code { v => v.text(".check") }
-                v.text(" memvalidasi input saat runtime.")
+                v.text(" validates input at runtime.")
             }
         }
         v.div { v =>
             v.class("bs-body bs-explain")
             v.p { v =>
                 v.class("try")
-                v.text("Bulan menerima 1 sampai 12. ")
-                v.span { v => v.class("try-act"); v.text("geser slider.") }
+                v.text("Month accepts 1 through 12. ")
+                v.span { v => v.class("try-act"); v.text("drag the slider.") }
             }
             v.div { v =>
                 v.class("months")
@@ -272,7 +272,7 @@ pub fn refine_draw(s: RefineState, mut v: web.View<RefineMsg>) {
                     v.class("month-row")
                     v.role("slider")
                     v.tabindex("0")
-                    v.aria_label("Pilih angka")
+                    v.aria_label("Pick a number")
                     v.aria("valuemin", "0")
                     v.aria("valuemax", "13")
                     v.aria("valuenow", now_str.clone())
@@ -323,7 +323,7 @@ pub fn refine_draw(s: RefineState, mut v: web.View<RefineMsg>) {
                     v.class("month-names")
                     v.aria_hidden()
                     v.span { v => v.text("no") }
-                    v.span { v => v.text("bulan valid") }
+                    v.span { v => v.text("valid months") }
                     v.span { v => v.text("no") }
                 }
             }
@@ -338,7 +338,7 @@ pub fn refine_draw(s: RefineState, mut v: web.View<RefineMsg>) {
                         v.em { v => v.text(qt.clone()) }
                     }
                 } else {
-                    v.span { v => v.class("bs-stamp"); v.text("tidak dikompilasi") }
+                    v.span { v => v.class("bs-stamp"); v.text("does not compile") }
                 }
             }
             v.div { v =>

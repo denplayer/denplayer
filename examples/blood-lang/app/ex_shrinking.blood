@@ -187,15 +187,15 @@ pub fn shrink_draw(s: ShrinkState, mut v: web.View<ShrinkMsg>) {
         v.div { v =>
             v.class("bs-rail")
             v.h2 { v => v.text("property test") }
-            v.p { v => v.text("property test untuk kontrak blockchain dan logika game: input acak diuji, lalu dikecilkan sampai repro minimal.") }
+            v.p { v => v.text("property tests for blockchain contracts and game logic: random inputs are shrunk to a minimal repro.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain")
             shrink_controls(s, mut v)
             v.p { v =>
                 v.class("try")
-                v.text("brankas bank. saldo terkunci tidak boleh pernah turun. ")
-                v.span { v => v.class("try-act"); v.text("tekan play.") }
+                v.text("a bank vault. a locked balance must never decrease. ")
+                v.span { v => v.class("try-act"); v.text("press play.") }
             }
             v.div { v => v.class("vault-case"); v.role("status"); v.text(shrink_case_text(s)) }
             shrink_vault(s, mut v)
@@ -463,21 +463,21 @@ priv fn shrink_controls(s: ShrinkState, mut v: web.View<ShrinkMsg>) {
     v.div { v =>
         v.class("bs-charts-head bs-charts-head-only demo-head")
         v.div { v =>
-            v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Uji yang gagal")
+            v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Failing test")
             v.attr("data-spot", ""); v.style_attr(tabs_style)
             v.button { v =>
                 v.type_attr("button"); v.role("tab"); v.tabindex(if small { "-1" } else { "0" })
                 v.aria("selected", if small { "false" } else { "true" })
                 if !small { v.attr("data-current", "") }
                 v.style_attr("--spot-o: 0.00px;")
-                v.on_click(.Tab(0u8)); v.text("gagal")
+                v.on_click(.Tab(0u8)); v.text("failure")
             }
             v.button { v =>
                 v.type_attr("button"); v.role("tab"); v.tabindex(if small { "0" } else { "-1" })
                 v.aria("selected", if small { "true" } else { "false" })
                 if small { v.attr("data-current", "") }
                 v.style_attr("--spot-o: 88.55px;")
-                v.on_click(.Tab(1u8)); v.text("repro minimal")
+                v.on_click(.Tab(1u8)); v.text("minimal repro")
             }
             v.span { v => v.class("bs-spot-anchor"); v.aria_hidden(); v.hidden(true) }
         }
@@ -626,7 +626,7 @@ priv fn shrink_source(s: ShrinkState, mut v: web.View<ShrinkMsg>) {
                     }
                     if idx == 3u32 {
                         v.el("i") { v =>
-                            v.class("source-note"); v.attr("data-tone", "warn"); v.text("cek kunci hilang")
+                            v.class("source-note"); v.attr("data-tone", "warn"); v.text("missing lock check")
                         }
                     }
                     if idx == 17u32 {

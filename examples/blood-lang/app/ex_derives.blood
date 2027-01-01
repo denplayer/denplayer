@@ -178,7 +178,7 @@ pub fn derives_draw(s: DerivesState, mut v: web.View<DerivesMsg>) {
     v.section { v =>
         v.id("meta"); v.class("bs-band")
         v.div { v =>
-            v.class("bs-rail"); v.h2 { v => v.text("metaprogramming") }; v.p { v => v.code { v => v.text("@derive") }; v.text(" memanggil fungsi Blood untuk membuat pipeline AI dan kode saat kompilasi.") }
+            v.class("bs-rail"); v.h2 { v => v.text("metaprogramming") }; v.p { v => v.code { v => v.text("@derive") }; v.text(" calls a Blood function to generate AI pipelines and code at compile time.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain"); derives_tabs(s, mut v); derives_copy_pages(s, mut v); derives_examples(s, mut v); derives_code_pages(s, mut v)

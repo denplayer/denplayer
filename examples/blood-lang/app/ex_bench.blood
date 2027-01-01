@@ -198,7 +198,7 @@ pub fn bench_draw(s: BenchState, mut v: web.View<BenchMsg>) {
     v.section { v =>
         v.id("bench")
         v.class("bs-band bs-band-first")
-        v.aria_label("Perbandingan performa")
+        v.aria_label("Performance comparison")
         bench_rail(s, mut v)
         bench_body(s, mut v)
     }
@@ -359,15 +359,15 @@ priv fn bench_tab_label(i: u32) -> str {
         3u32 => "game",
         4u32 => "shader",
         5u32 => "build",
-        _ => "komunitas",
+        _ => "community",
     }
 }
 
 priv fn bench_workload(i: u32) -> str {
     match i {
         0u32 => "inference",
-        1u32 => "tool, agen",
-        2u32 => "kontrak",
+        1u32 => "tool, agent",
+        2u32 => "contract",
         3u32 => "render, world",
         4u32 => "frame, shader",
         5u32 => "wasm, cdn",
@@ -401,13 +401,13 @@ priv fn bench_headline(i: u32) -> str {
 
 priv fn bench_suite_text(i: u32) -> str {
     match i {
-        0u32 => "lebih cepat menjalankan inference lokal pada beban 50 MB.",
-        1u32 => "lebih cepat merangkai tool dan agen pada data 15 MB.",
-        2u32 => "lebih cepat memproses stream kontrak pada beban gsoc.",
-        3u32 => "lebih cepat pada render world level 6 dengan ukuran 1,1% lebih kecil.",
-        4u32 => "lebih cepat pada batch shader dengan hasil identik.",
-        5u32 => "lebih cepat memuat build 4K dengan piksel identik.",
-        _ => "lebih ringan 36%. satu modul WebAssembly untuk enam beban komunitas, setelah gzip.",
+        0u32 => "faster at local inference on a 50 MB workload.",
+        1u32 => "faster at chaining tools and agents on 15 MB of data.",
+        2u32 => "faster at streaming contract state on the gsoc workload.",
+        3u32 => "faster at rendering world level 6 at 1.1% smaller size.",
+        4u32 => "faster at batching shaders with identical output.",
+        5u32 => "faster at loading a 4K build with identical pixels.",
+        _ => "36% lighter. one WebAssembly module for six community workloads, after gzip.",
     }
 }
 
@@ -422,27 +422,27 @@ priv fn bench_href(i: u32) -> str {
 priv fn bench_row(tab: u32, row: u64) -> (str, f32, str, str, str) {
     let key: u64 = tab.to_u64() * 10u64 + row
     match key {
-        0u64 => ("inference lokal", 0.42160784, "2.37× lebih cepat", "36.3 ms", "86.2 ms"),
-        1u64 => ("tool chaining", 0.4778424, "2.09× lebih cepat", "34.8 ms", "72.7 ms"),
-        2u64 => ("index &amp; query", 0.67079204, "1.49× lebih cepat", "14.1 ms", "21.0 ms"),
-        10u64 => ("wallet flow", 0.06511113, "15× lebih cepat", "27.0 ms", "415.2 ms"),
-        11u64 => ("contract sim", 0.054297224, "18× lebih cepat", "27.0 ms", "497.9 ms"),
-        12u64 => ("state index", 0.22473091, "4.45× lebih cepat", "30.4 ms", "135.3 ms"),
-        13u64 => ("event stream", 0.3243612, "3.08× lebih cepat", "30.4 ms", "93.7 ms"),
-        20u64 => ("gameplay tick", 0.7033883, "1.42× lebih cepat", "0.88 ms", "1.26 ms"),
-        21u64 => ("physics step", 0.8360451, "1.20× lebih cepat", "3.31 ms", "3.96 ms"),
-        22u64 => ("world load", 0.828724, "1.21× lebih cepat", "0.98 ms", "1.19 ms"),
-        30u64 => ("sprint 1", 0.5681606, "1.76× lebih cepat", "685.2 ms", "1.21 s"),
-        31u64 => ("sprint 2", 0.7256569, "1.38× lebih cepat", "1.83 s", "2.52 s"),
-        32u64 => ("release", 0.7432313, "1.35× lebih cepat", "3.99 s", "5.38 s"),
-        33u64 => ("cold boot", 0.78541327, "1.27× lebih cepat", "315.3 ms", "401.4 ms"),
-        40u64 => ("shader pass", 0.71485294, "1.40× lebih cepat", "1.46 ms", "2.04 ms"),
-        41u64 => ("particle batch", 0.62801194, "1.59× lebih cepat", "37.8 ms", "60.2 ms"),
-        50u64 => ("build wasm", 0.81470907, "1.23× lebih cepat", "25.8 ms", "31.6 ms"),
-        51u64 => ("preview cdn", 0.7482466, "1.34× lebih cepat", "18.4 ms", "24.6 ms"),
-        60u64 => ("demo slice", 0.73437256, "1.36× lebih ringan", "70 kB", "96 kB"),
-        61u64 => ("island bundle", 0.7494283, "1.33× lebih ringan", "56 kB", "75 kB"),
-        62u64 => ("release build", 0.72894045, "1.37× lebih ringan", "52 kB", "71 kB"),
+        0u64 => ("local inference", 0.42160784, "2.37× faster", "36.3 ms", "86.2 ms"),
+        1u64 => ("tool chaining", 0.4778424, "2.09× faster", "34.8 ms", "72.7 ms"),
+        2u64 => ("index &amp; query", 0.67079204, "1.49× faster", "14.1 ms", "21.0 ms"),
+        10u64 => ("wallet flow", 0.06511113, "15× faster", "27.0 ms", "415.2 ms"),
+        11u64 => ("contract sim", 0.054297224, "18× faster", "27.0 ms", "497.9 ms"),
+        12u64 => ("state index", 0.22473091, "4.45× faster", "30.4 ms", "135.3 ms"),
+        13u64 => ("event stream", 0.3243612, "3.08× faster", "30.4 ms", "93.7 ms"),
+        20u64 => ("gameplay tick", 0.7033883, "1.42× faster", "0.88 ms", "1.26 ms"),
+        21u64 => ("physics step", 0.8360451, "1.20× faster", "3.31 ms", "3.96 ms"),
+        22u64 => ("world load", 0.828724, "1.21× faster", "0.98 ms", "1.19 ms"),
+        30u64 => ("sprint 1", 0.5681606, "1.76× faster", "685.2 ms", "1.21 s"),
+        31u64 => ("sprint 2", 0.7256569, "1.38× faster", "1.83 s", "2.52 s"),
+        32u64 => ("release", 0.7432313, "1.35× faster", "3.99 s", "5.38 s"),
+        33u64 => ("cold boot", 0.78541327, "1.27× faster", "315.3 ms", "401.4 ms"),
+        40u64 => ("shader pass", 0.71485294, "1.40× faster", "1.46 ms", "2.04 ms"),
+        41u64 => ("particle batch", 0.62801194, "1.59× faster", "37.8 ms", "60.2 ms"),
+        50u64 => ("build wasm", 0.81470907, "1.23× faster", "25.8 ms", "31.6 ms"),
+        51u64 => ("preview cdn", 0.7482466, "1.34× faster", "18.4 ms", "24.6 ms"),
+        60u64 => ("demo slice", 0.73437256, "1.36× lighter", "70 kB", "96 kB"),
+        61u64 => ("island bundle", 0.7494283, "1.33× lighter", "56 kB", "75 kB"),
+        62u64 => ("release build", 0.72894045, "1.37× lighter", "52 kB", "71 kB"),
         _ => ("", 0.0, "", "", ""),
     }
 }
@@ -450,11 +450,11 @@ priv fn bench_row(tab: u32, row: u64) -> (str, f32, str, str, str) {
 priv fn bench_rail(s: BenchState, mut v: web.View<BenchMsg>) {
     v.div { v =>
         v.class("bs-rail")
-        v.h2 { v => v.text("kecepatan build") }
+        v.h2 { v => v.text("build speed") }
         bench_headlines(s, mut v)
         v.a(bench_href(s.tab)) { v =>
             v.class("bs-rail-link")
-            v.text("detail hasil ")
+            v.text("full results ")
             bench_out_arrow(mut v)
         }
     }
@@ -555,7 +555,7 @@ priv fn bench_tabs(s: BenchState, mut v: web.View<BenchMsg>) {
         v.div { v =>
             v.class("bs-chart-tabs")
             v.role("tablist")
-            v.aria_label("Perbandingan performa")
+            v.aria_label("Performance comparison")
             v.bool_attr("data-spot", true)
             for i in 0..7u64 {
                 let active = i == s.tab.to_u64()

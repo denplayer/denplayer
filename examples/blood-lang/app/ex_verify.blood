@@ -208,8 +208,8 @@ pub fn verify_draw(s: VerifyState, mut v: web.View<VerifyMsg>) {
         v.id("verify"); v.class("bs-band")
         v.div { v =>
             v.class("bs-rail")
-            v.h2 { v => v.text("verifikasi model") }
-            v.p { v => v.text("pemeriksa menjelajahi semua state yang bisa dicapai kontrak blockchain. saat aturan dilanggar, ia menunjukkan jalur terpendek ke bug.") }
+            v.h2 { v => v.text("model checking") }
+            v.p { v => v.text("model checking explores every state a blockchain contract can reach. when a rule breaks, it shows the shortest path to the bug.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain")
@@ -217,7 +217,7 @@ pub fn verify_draw(s: VerifyState, mut v: web.View<VerifyMsg>) {
                 v.class("bs-charts-head bs-charts-head-only")
                 v.div { v =>
                     v.class("bs-chart-tabs"); v.attr("data-spot", ""); v.style_attr(spot_style)
-                    v.role("tablist"); v.aria_label("Kontrol airlock")
+                    v.role("tablist"); v.aria_label("Airlock controller")
                     verify_tab_btn("bug", s.mode == 0u32, 0u32, "0px", mut v)
                     verify_tab_btn("fixed", s.mode == 1u32, 1u32, "calc(5.2ch + .12em)", mut v)
                     v.span { v => v.class("bs-spot-anchor"); v.aria_hidden(); v.hidden(true) }
@@ -228,9 +228,9 @@ pub fn verify_draw(s: VerifyState, mut v: web.View<VerifyMsg>) {
             }
             v.p { v =>
                 v.class("try")
-                v.text("sebuah airlock smart contract. kedua pintu tidak boleh terbuka bersamaan.")
+                v.text("a smart contract airlock. both doors must never be open at once.")
                 v.text(" ")
-                v.span { v => v.class("try-act"); v.text("bandingkan dua versi.") }
+                v.span { v => v.class("try-act"); v.text("compare the two versions.") }
             }
             v.div { v =>
                 v.class("air-demo")
@@ -335,7 +335,7 @@ priv fn verify_tab_btn(label: str, active: bool, mode: u32, spot_o: str, mut v: 
 priv fn verify_door_label(door: str, left: str, n: u32, blocked: bool, mut v: web.View<VerifyMsg>) {
     v.span { v =>
         v.class("lock-door"); v.style_attr("left:${left}")
-        v.text("pintu ${door}: ")
+        v.text("${door}: ")
         v.span { v =>
             if n != 0u32 { v.attr("data-lit", "") }
             v.text(verify_door_status(n, blocked))
@@ -346,7 +346,7 @@ priv fn verify_door_label(door: str, left: str, n: u32, blocked: bool, mut v: we
 priv fn verify_steps_dom(s: VerifyState, mut v: web.View<VerifyMsg>) {
     let prog: str = if s.step == 0u32 { "transform:scaleX(0)" } else if s.step == 1u32 { "transform:scaleX(0.25)" } else if s.step == 2u32 { "transform:scaleX(0.5)" } else if s.step == 3u32 { "transform:scaleX(0.75)" } else { "transform:scaleX(1)" }
     v.div { v =>
-        v.class("air-steps"); v.role("group"); v.aria_label("Ulang langkah")
+        v.class("air-steps"); v.role("group"); v.aria_label("Replay steps")
         v.span { v => v.aria_hidden(); v.class("air-progress"); v.style_attr(prog) }
         for i in 0u64..5u64 {
             let idx: u32 = i.to_u32()

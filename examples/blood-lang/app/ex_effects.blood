@@ -205,15 +205,15 @@ pub fn effects_draw(s: EffectsState, mut v: web.View<EffectsMsg>) {
         v.div { v =>
             v.class("bs-rail")
             v.h2 { v => v.text("typed effects") }
-            v.p { v => v.code { v => v.text("needs") }; v.text(" mendeklarasikan layanan yang dipakai fungsi agen AI. ") }
-            v.p { v => v.code { v => v.text("provide") }; v.text(" memilih implementasinya, sehingga tes bisa menggantinya.") }
+            v.p { v => v.code { v => v.text("needs") }; v.text(" lists the services an AI agent function uses.") }
+            v.p { v => v.code { v => v.text("provide") }; v.text(" chooses which implementation it gets, so tests can replace it.") }
         }
         v.div { v =>
             v.class("bs-body bs-explain")
             v.div { v =>
                 v.class("bs-charts-head bs-charts-head-only")
                 v.div { v =>
-                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Di mana simpan_catatan berjalan")
+                    v.class("bs-chart-tabs"); v.role("tablist"); v.aria_label("Where the agent note runs")
                     for i in 0..3u64 {
                         let active = i == s.mode.to_u64()
                         v.button { v =>
@@ -230,8 +230,8 @@ pub fn effects_draw(s: EffectsState, mut v: web.View<EffectsMsg>) {
             }
             v.p { v =>
                 v.class("try")
-                v.text("simpan_catatan memakai jam dan sistem berkas. ")
-                v.span { v => v.class("try-act"); v.text("bandingkan produksi dengan tes.") }
+                v.text("the agent saves a note with a clock and a filesystem. ")
+                v.span { v => v.class("try-act"); v.text("compare production with tests.") }
             }
             v.div { v =>
                 v.class("eff-stage"); v.role("group"); v.aria_label(aria)
@@ -408,21 +408,21 @@ priv fn effects_paint(mut s: EffectsState, mut cmds: web.Cmds<EffectsMsg>) {
 }
 
 priv fn effects_tab_label(i: u32) -> str {
-    if i == 0u32 { "produksi" } else if i == 1u32 { "tes" } else { "gagal tulis" }
+    if i == 0u32 { "production" } else if i == 1u32 { "test" } else { "write error" }
 }
 
 priv fn effects_outcome(mode: u32) -> str {
     if mode == 0u32 {
-        "simpan_catatan menulis “hi” ke disk dan mengembalikan waktu saat ini."
+        "the agent writes “hi” to disk and returns the current time."
     } else if mode == 1u32 {
-        "berkas hanya di memori. jam selalu mengembalikan 0."
+        "the file stays in memory. the clock always returns 0."
     } else {
-        "penulisan kedua gagal dengan error I/O. berkas masih berisi “first”."
+        "the second write fails with an I/O error. the file still contains “first”."
     }
 }
 
 priv fn effects_stage_aria(mode: u32) -> str {
-    "simpan_catatan memanggil Clock.now() dan Fs.write_atomic(). ${effects_outcome(mode)}"
+    "the agent calls Clock.now() and Fs.write_atomic(). ${effects_outcome(mode)}"
 }
 
 priv fn effects_scene_attrs(active: bool, mut v: web.View<EffectsMsg>) {

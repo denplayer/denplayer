@@ -227,7 +227,7 @@ pub fn beat_draw(s: BeatState, mut v: web.View<BeatMsg>) {
         v.div { v =>
             v.class("bs-rail")
             v.h2 { v => v.text("native ui") }
-            v.p { v => v.text("satu basis kode untuk browser, macOS, dan Linux — dibangun dengan Blood untuk game dan aplikasi native lintas platform.") }
+            v.p { v => v.text("one codebase for browser, macOS, and Linux — built with Blood for cross-platform games and native apps.") }
             v.el("a") { v =>
                 v.class("bs-rail-link")
                 v.href("https://github.com/denplayer")
@@ -260,8 +260,8 @@ pub fn beat_draw(s: BeatState, mut v: web.View<BeatMsg>) {
             }
             v.p { v =>
                 v.class("try")
-                v.text("drum machine interaktif. ")
-                v.span { v => v.class("try-act"); v.text("ketuk drumnya.") }
+                v.text("an interactive drum machine. ")
+                v.span { v => v.class("try-act"); v.text("tap a drum.") }
             }
             v.div { v =>
                 v.class("ui-demo")
@@ -269,7 +269,7 @@ pub fn beat_draw(s: BeatState, mut v: web.View<BeatMsg>) {
                     v.class("ui-window")
                     v.attr("data-os", os_key)
                     v.role("group")
-                    v.aria_label("Drum machine interaktif")
+                    v.aria_label("Interactive drum machine")
                     v.attr("style", w_style)
                     v.div { v =>
                         v.class("ui-surface")
@@ -317,7 +317,7 @@ priv fn beat_tabs(mut v: web.View<BeatMsg>, s: BeatState) {
     v.div { v =>
         v.class("bs-chart-tabs")
         v.role("tablist")
-        v.aria_label("Platform demo")
+        v.aria_label("Demo platform")
         v.bool_attr("data-spot", true)
         v.attr("style", beat_spot_style(s.os))
         beat_tab(mut v, s, 0u8, "browser", "0px")
