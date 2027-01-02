@@ -1,0 +1,9 @@
+/// Blood-native foreground dev server for the Denplayer static site.
+/// Serves target/dist, watches source mtimes, rebuilds on change, and injects auto-reload.
+Package {
+    name: "dn_dev"
+    src: "."
+    entry: "dn_dev.main"
+    caps: [.Clock, .Env, .Fs, .Net, .Process, .Random, .Stdio, .Tty]
+    test_caps: []
+}

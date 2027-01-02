@@ -1,0 +1,7 @@
+/// Denplayer pinned Blood packages (anomalyco/blood-web v1 + std v0.0.28).
+Package {
+    name: "denplayer_pkg"
+    src: "."
+    caps: []
+    deps: []
+}

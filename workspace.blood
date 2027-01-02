@@ -10,6 +10,7 @@ Workspace {
         "examples/blood-lang/seq",
         "examples/blood-lang/anime_seq",
         "examples/blood-lang/requiem",
+        "tools/dev",
     ]
     grants: [
         Grant { source: .Blood, via: ["http", "schedule"], caps: [.Clock] }

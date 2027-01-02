@@ -1,0 +1,173 @@
+namespace dn_dev
+
+priv const RELOAD_SCRIPT: str = "<script>(function(){let v=window.__dnv;setInterval(async()=>{try{const r=await fetch('/__dn_version');const n=await r.text();if(v===undefined){v=n;window.__dnv=n;}else if(n!==v){location.reload();}}catch(e){}},700)})();</script>"
+
+priv fn port_arg() -> u16 needs { std.sys.Env } {
+    let args = std.os.args()
+    if args.len() > 0u64 {
+        let p = std.num.parse_u64(args[0].clone()) ?? 4173u64
+        if p < 1u64 || p > 65535u64 { return 4173u16 }
+        return p.to_u16()
+    }
+    4173u16
+}
+
+priv fn snapshot_dir(dir: str, mut out: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let entries = std.sys.Fs.list(dir)?
+    for e in entries {
+        let p = std.path.join(dir, e.name.clone())
+        if e.kind is std.sys.FileKind.File {
+            let st = std.sys.Fs.lstat(p)?
+            out.push("${p}:${st}\n")
+        } else if e.kind is std.sys.FileKind.Dir {
+            snapshot_dir(p, mut out)?
+        }
+    }
+}
+
+priv fn snapshot() -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    let out = ""
+    snapshot_dir("examples/blood-lang", mut out)?
+    snapshot_dir("assets", mut out)?
+    out
+}
+
+priv fn run_cmd(program: str, args: Vec<str>) needs { std.sys.Process, std.sys.Stdio } {
+    let cmd = std.sys.command(program)
+    for a in args { std.sys.arg(mut cmd, a.clone()) }
+    let ok = try { let _ = std.sys.Process.run(cmd)?; true } catch {
+        std.sys.IoError { .. } => {
+            std.sys.Stdio.eprintln("[dev] command failed: ${program}")
+            false
+        }
+        std.sys.Nonzero { .. } => {
+            std.sys.Stdio.eprintln("[dev] command exited nonzero: ${program}")
+            false
+        }
+    }
+    let _ = ok
+}
+
+priv fn rebuild() needs { std.sys.Process, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Stdio.eprintln("[dev] change detected — rebuilding…")
+    run_cmd("blood", ["build", "bl_app.root", "-o", "target/page.wasm", "--emit", "cdylib", "--target", "wasm32-unknown-unknown", "--opt", "z"])
+    run_cmd("blood", ["build", "bl_site.main", "-o", "target/site-build"])
+    let wasm = std.sys.Fs.read("target/page.wasm")?
+    std.sys.Fs.write("target/blood-lang-page.wasm", wasm)?
+    run_cmd("./target/site-build", ["target/dist"])
+    std.sys.Stdio.eprintln("[dev] rebuilt ✓  (browser reloads automatically)")
+}
+
+priv fn write_response(fd: std.os.Fd, status: str, content_type: str, body: [u8]) needs { std.sys.Net } fails { std.sys.IoError } {
+    let head = "HTTP/1.1 ${status}\r\nContent-Type: ${content_type}\r\nContent-Length: ${body.len()}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n"
+    std.sys.Net.send(fd, std.bytes.of_str(head).view_of())?
+    if body.len() > 0u64 {
+        std.sys.Net.send(fd, body)?
+    }
+}
+
+priv fn content_type_for(path: str) -> str {
+    let ext = path.split(".")
+    if ext.len() > 1u64 {
+        let e = ext[ext.len() - 1u64].clone()
+        if e == "html" || e == "htm" { return "text/html; charset=utf-8" }
+        if e == "css" { return "text/css; charset=utf-8" }
+        if e == "js" || e == "mjs" { return "text/javascript; charset=utf-8" }
+        if e == "json" { return "application/json; charset=utf-8" }
+        if e == "wasm" { return "application/wasm" }
+        if e == "svg" { return "image/svg+xml" }
+        if e == "png" { return "image/png" }
+        if e == "jpg" || e == "jpeg" { return "image/jpeg" }
+        if e == "webp" { return "image/webp" }
+        if e == "ico" { return "image/x-icon" }
+        if e == "woff2" { return "font/woff2" }
+        if e == "woff" { return "font/woff" }
+        if e == "txt" { return "text/plain; charset=utf-8" }
+        if e == "xml" { return "application/xml; charset=utf-8" }
+    }
+    "application/octet-stream"
+}
+
+priv fn path_of(req: str) -> str {
+    let first = req.split("\r\n")
+    if first.len() == 0u64 { return "" }
+    let parts = first[0].clone().split(" ")
+    if parts.len() < 2u64 { return "" }
+    let raw = parts[1].clone()
+    let q = raw.find("?") ?? raw.len()
+    let path = raw[0u64..q].clone()
+    if path == "/" { return "/index.html" }
+    if path.len() == 0u64 || path[0u64..1u64] != "/" { return "" }
+    if path.contains("..") { return "" }
+    path
+}
+
+priv fn serve_file(fd: std.os.Fd, req_path: str) needs { std.sys.Net, std.sys.Fs } fails { std.sys.IoError } {
+    let rel = "target/dist${req_path}"
+    if !std.sys.Fs.exists(rel)? {
+        let body = std.sys.Fs.read("target/dist/404.html") ?? []
+        write_response(fd, "404 Not Found", "text/html; charset=utf-8", body.view_of())?
+        return
+    }
+    let ctype = content_type_for(req_path)
+    if req_path.ends_with(".html") || req_path.ends_with(".htm") {
+        let raw = std.sys.Fs.read(rel)?
+        let text = std.text.from_utf8_lossy(raw.view_of())
+        let patched = text.replace("</body>", "${RELOAD_SCRIPT}</body>")
+        write_response(fd, "200 OK", ctype, std.bytes.of_str(patched).view_of())?
+    } else {
+        let body = std.sys.Fs.read(rel)?
+        write_response(fd, "200 OK", ctype, body.view_of())?
+    }
+}
+
+priv fn handle_conn(fd: std.os.Fd, version: u64) needs { std.sys.Net, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let buf = std.bytes.Bytes.new()
+    let n = std.sys.Net.recv(fd, mut buf)?
+    let _ = n
+    let req = std.text.from_utf8_lossy(buf.view_of())
+    let path = path_of(req)
+    if path == "/__dn_version" {
+        write_response(fd, "200 OK", "text/plain; charset=utf-8", std.bytes.of_str("${version}").view_of())?
+    } else if path == "" {
+        write_response(fd, "400 Bad Request", "text/plain; charset=utf-8", std.bytes.of_str("bad request").view_of())?
+    } else {
+        serve_file(fd, path)?
+    }
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let ok = try { run()? } catch {
+            e => {
+                std.sys.Stdio.eprintln("[dev] fatal: ${e}")
+                false
+            }
+        }
+        if ok { 0u8 } else { 1u8 }
+    }
+}
+
+priv fn run() -> bool needs { std.sys.Host } fails { std.sys.IoError } {
+    let port = port_arg()
+    let listener = std.sys.Net.listen(std.sys.SocketAddr.localhost(port), std.sys.ListenOptions { backlog: 64 })?
+    defer { std.sys.Net.close(listener) ?? () }
+    let version: u64 = 0u64
+    let snap = snapshot()?
+    std.sys.Stdio.eprintln("[dev] Blood dev server watching examples/blood-lang + assets → http://127.0.0.1:${port}")
+    loop {
+        let conn = std.sys.Net.accept(listener)?
+        let cur = try { snapshot()? } catch { _ => "".clone() }
+        if cur != snap {
+            snap = cur
+            try { rebuild()? } catch { e => std.sys.Stdio.eprintln("[dev] build failed: ${e}") }
+            version += 1u64
+        }
+        let handled = try { handle_conn(conn, version)? } catch { e => {
+            let _ = e
+        } }
+        let _ = handled
+        std.sys.Net.close(conn) ?? ()
+    }
+    true
+}

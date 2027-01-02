@@ -1,6 +1,7 @@
 #!/bin/sh
-# Build the Denplayer site once, then run the foreground dev server.
-# Watches examples/blood-lang/ and assets/ and rebuilds + auto-reloads on save.
+# Build the Denplayer site and Blood-native dev server, then run the foreground
+# dev server (tools/dev). Watches examples/blood-lang/ + assets/ and rebuilds +
+# auto-reloads open browser tabs on save.
 # Usage: ./dev.sh [port]   (default 4173)
 set -eu
 cd "$(dirname "$0")"
@@ -13,4 +14,5 @@ blood build bl_site.main -o target/site-build
 cp target/page.wasm target/blood-lang-page.wasm
 rm -rf target/dist
 ./target/site-build target/dist
-exec python3 scripts/dev-server.py "$PORT"
+(cd tools/dev && blood build dn_dev.main -o ../../target/dn-dev)
+exec ./target/dn-dev "$PORT"

@@ -11,8 +11,7 @@ Written in Blood (`0.0.28`) on the local `.blood-web/` toolchain, with a printed
 ./dev.sh 8080     # custom port
 ```
 
-`dev.sh` runs in the foreground and watches `examples/blood-lang/` and `assets/`:
-every save rebuilds the WASM + site and reloads open browser tabs automatically (Ctrl+C to stop).
+`dev.sh` builds the site and a **Blood-native dev server** (`tools/dev`, no Python/Node), then runs it in the foreground: watches `examples/blood-lang/` and `assets/` via `std.sys.Fs.lstat`, rebuilds the WASM + site on save, and reloads open browser tabs automatically (Ctrl+C to stop).
 
 Requires `blood 0.0.28` on `PATH` and `wasm-ld` (`brew install lld` on macOS).
 
@@ -22,6 +21,7 @@ Requires `blood 0.0.28` on `PATH` and `wasm-ld` (`brew install lld` on macOS).
 - `examples/blood-lang/site/main.blood` — site builder, English SEO head, JSON-LD, Denplayer editorial bands, 404. The drum rhythm is mounted globally as the `topbar` island on every page: expanded seamlessly at the top (no browser/window chrome, just the grid and controls), collapses into a centered MacBook-style notch after 16px of scroll, and expands on hover/focus to edit the pattern.
 - `assets/css/denplayer.css` — animation overlay (drop breathe, stamp land, marquee, bar grow, scroll-driven band reveal, pulse).
 - `assets/public/logo.png`, `assets/public/llms.txt` — logo and community overview.
+- `tools/dev/` — Blood-native dev server (`dn_dev.main`), stdlib-only HTTP + mtime watch + auto-reload.
 - `.blood-web/` — pinned `anomalyco/blood-web` v1 packages (`web`, `web_build`).
 
 ## Statistics
