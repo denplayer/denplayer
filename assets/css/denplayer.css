@@ -284,9 +284,10 @@
   margin-left: calc(50% - 50vw);
   min-height: min(96svh, 960px);
   padding: 0 clamp(20px, 4vw, 64px) 28px;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
   overflow: hidden;
   isolation: isolate;
 }
@@ -497,4 +498,14 @@
   font-size: clamp(14px, 1.3vw, 17px);
   line-height: 1.7;
   text-shadow: 0 2px 22px rgba(0, 0, 0, 0.6);
+}
+
+/* Center the single hero foreground block vertically on the left edge */
+.dn-sheet .bs-hero.dn-hero .dn-hero-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
 }
