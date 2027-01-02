@@ -13,6 +13,7 @@ pub enum Slot {
     Incr(web.IslandHost<IncrState, IncrMsg>)
     Refine(web.IslandHost<RefineState, RefineMsg>)
     Finale(web.IslandHost<FinaleState, FinaleMsg>)
+    HeroPlay(web.IslandHost<FinaleState, FinaleMsg>)
     Borrow(web.IslandHost<BorrowState, BorrowMsg>)
     Conc(web.IslandHost<ConcState, ConcMsg>)
     Safety(web.IslandHost<SafetyState, SafetyMsg>)
@@ -33,7 +34,8 @@ priv fn app_open_slot(entry: str, init: str) -> Slot {
     if entry == "borrowing" { return Slot.Borrow(web.IslandHost.new<BorrowState, BorrowMsg>(borrow_new(init))) }
     if entry == "concurrency" { return Slot.Conc(web.IslandHost.new<ConcState, ConcMsg>(conc_new(init))) }
     if entry == "safety" { return Slot.Safety(web.IslandHost.new<SafetyState, SafetyMsg>(safety_new(init))) }
-    if entry == "hero_play" { return Slot.Finale(web.IslandHost.new<FinaleState, FinaleMsg>(finale_new("#hero-fluid"))) }
+    if entry == "hero_play" { return Slot.HeroPlay(web.IslandHost.new<FinaleState, FinaleMsg>(finale_hero_new(init))) }
+    if entry == "hero" { return Slot.Hero(web.IslandHost.new<HeroState, HeroMsg>(hero_new(init))) }
     Slot.Hero(web.IslandHost.new<HeroState, HeroMsg>(hero_new(init)))
 }
 
@@ -132,6 +134,7 @@ priv fn app_mount(move slot: Slot, mut out: [u8]) -> (Slot, u32) {
         .Incr(h) => { let (h2, n) = app_host_mount<IncrState, IncrMsg>(move h, incr_init, incr_draw, mut out); (Slot.Incr(move h2), n) }
         .Refine(h) => { let (h2, n) = app_host_mount<RefineState, RefineMsg>(move h, refine_init, refine_draw, mut out); (Slot.Refine(move h2), n) }
         .Finale(h) => { let (h2, n) = app_host_mount<FinaleState, FinaleMsg>(move h, finale_init, finale_draw, mut out); (Slot.Finale(move h2), n) }
+        .HeroPlay(h) => { let (h2, n) = app_host_mount<FinaleState, FinaleMsg>(move h, finale_init, finale_hero_draw, mut out); (Slot.HeroPlay(move h2), n) }
         .Borrow(h) => { let (h2, n) = app_host_mount<BorrowState, BorrowMsg>(move h, borrow_init, borrow_draw, mut out); (Slot.Borrow(move h2), n) }
         .Conc(h) => { let (h2, n) = app_host_mount<ConcState, ConcMsg>(move h, conc_init, conc_draw, mut out); (Slot.Conc(move h2), n) }
         .Safety(h) => { let (h2, n) = app_host_mount<SafetyState, SafetyMsg>(move h, safety_init, safety_draw, mut out); (Slot.Safety(move h2), n) }
@@ -150,6 +153,7 @@ priv fn app_resume(move slot: Slot, mut out: [u8]) -> (Slot, u32) {
         .Incr(h) => { let (h2, n) = app_host_resume<IncrState, IncrMsg>(move h, incr_init, incr_draw, mut out); (Slot.Incr(move h2), n) }
         .Refine(h) => { let (h2, n) = app_host_resume<RefineState, RefineMsg>(move h, refine_init, refine_draw, mut out); (Slot.Refine(move h2), n) }
         .Finale(h) => { let (h2, n) = app_host_resume<FinaleState, FinaleMsg>(move h, finale_init, finale_draw, mut out); (Slot.Finale(move h2), n) }
+        .HeroPlay(h) => { let (h2, n) = app_host_resume<FinaleState, FinaleMsg>(move h, finale_init, finale_hero_draw, mut out); (Slot.HeroPlay(move h2), n) }
         .Borrow(h) => { let (h2, n) = app_host_resume<BorrowState, BorrowMsg>(move h, borrow_init, borrow_draw, mut out); (Slot.Borrow(move h2), n) }
         .Conc(h) => { let (h2, n) = app_host_resume<ConcState, ConcMsg>(move h, conc_init, conc_draw, mut out); (Slot.Conc(move h2), n) }
         .Safety(h) => { let (h2, n) = app_host_resume<SafetyState, SafetyMsg>(move h, safety_init, safety_draw, mut out); (Slot.Safety(move h2), n) }
@@ -168,6 +172,7 @@ priv fn app_event(move slot: Slot, slot_idx: u32, val: str, mut out: [u8]) -> (S
         .Incr(h) => { let (h2, n) = app_event_host<IncrState, IncrMsg>(move h, slot_idx, val, incr_on, incr_draw, mut out); (Slot.Incr(move h2), n) }
         .Refine(h) => { let (h2, n) = app_event_host<RefineState, RefineMsg>(move h, slot_idx, val, refine_on, refine_draw, mut out); (Slot.Refine(move h2), n) }
         .Finale(h) => { let (h2, n) = app_event_host<FinaleState, FinaleMsg>(move h, slot_idx, val, finale_on, finale_draw, mut out); (Slot.Finale(move h2), n) }
+        .HeroPlay(h) => { let (h2, n) = app_event_host<FinaleState, FinaleMsg>(move h, slot_idx, val, finale_on, finale_hero_draw, mut out); (Slot.HeroPlay(move h2), n) }
         .Borrow(h) => { let (h2, n) = app_event_host<BorrowState, BorrowMsg>(move h, slot_idx, val, borrow_on, borrow_draw, mut out); (Slot.Borrow(move h2), n) }
         .Conc(h) => { let (h2, n) = app_event_host<ConcState, ConcMsg>(move h, slot_idx, val, conc_on, conc_draw, mut out); (Slot.Conc(move h2), n) }
         .Safety(h) => { let (h2, n) = app_event_host<SafetyState, SafetyMsg>(move h, slot_idx, val, safety_on, safety_draw, mut out); (Slot.Safety(move h2), n) }
@@ -186,6 +191,7 @@ priv fn app_notify(move slot: Slot, kind: u32, req_id: u32, payload: str, mut ou
         .Incr(h) => { let (h2, n) = app_host_notify<IncrState, IncrMsg>(move h, kind, req_id, payload, incr_notify, incr_draw, mut out); (Slot.Incr(move h2), n) }
         .Refine(h) => { let (h2, n) = app_host_notify<RefineState, RefineMsg>(move h, kind, req_id, payload, refine_notify, refine_draw, mut out); (Slot.Refine(move h2), n) }
         .Finale(h) => { let (h2, n) = app_host_notify<FinaleState, FinaleMsg>(move h, kind, req_id, payload, finale_notify, finale_draw, mut out); (Slot.Finale(move h2), n) }
+        .HeroPlay(h) => { let (h2, n) = app_host_notify<FinaleState, FinaleMsg>(move h, kind, req_id, payload, finale_notify, finale_hero_draw, mut out); (Slot.HeroPlay(move h2), n) }
         .Borrow(h) => { let (h2, n) = app_host_notify<BorrowState, BorrowMsg>(move h, kind, req_id, payload, borrow_notify, borrow_draw, mut out); (Slot.Borrow(move h2), n) }
         .Conc(h) => { let (h2, n) = app_host_notify<ConcState, ConcMsg>(move h, kind, req_id, payload, conc_notify, conc_draw, mut out); (Slot.Conc(move h2), n) }
         .Safety(h) => { let (h2, n) = app_host_notify<SafetyState, SafetyMsg>(move h, kind, req_id, payload, safety_notify, safety_draw, mut out); (Slot.Safety(move h2), n) }
@@ -252,6 +258,7 @@ priv fn app_flush(move slot: Slot, mut out: [u8]) -> (Slot, u32) {
         .Incr(h) => { let n = h.flush(mut out); (Slot.Incr(h), n) }
         .Refine(h) => { let n = h.flush(mut out); (Slot.Refine(h), n) }
         .Finale(h) => { let n = h.flush(mut out); (Slot.Finale(h), n) }
+        .HeroPlay(h) => { let n = h.flush(mut out); (Slot.HeroPlay(h), n) }
         .Borrow(h) => { let n = h.flush(mut out); (Slot.Borrow(h), n) }
         .Conc(h) => { let n = h.flush(mut out); (Slot.Conc(h), n) }
         .Safety(h) => { let n = h.flush(mut out); (Slot.Safety(h), n) }
