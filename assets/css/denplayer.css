@@ -484,3 +484,17 @@
     radial-gradient(ellipse 85% 95% at 50% 50%, transparent 40%, rgba(10,10,10,0.55) 100%);
 }
 .dn-sheet [data-bw-island="hero_play"] .dn-hero-fluid { z-index: 0; }
+
+/* Ultra-simple hero foreground: wordmark + description only */
+.dn-sheet .bs-hero.dn-hero .dn-hero-main {
+  justify-content: center;
+  padding: clamp(24px, 5vh, 64px) 0;
+}
+.dn-hero .dn-hero-desc {
+  margin: clamp(20px, 3.4vh, 34px) 0 0;
+  max-width: 56ch;
+  color: #f3efe6;
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: 1.7;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.6);
+}

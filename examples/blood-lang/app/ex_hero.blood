@@ -85,17 +85,10 @@ pub fn hero_notify(mut s: HeroState, kind: u32, req_id: u32, payload: str, mut c
 }
 
 pub fn hero_draw(s: HeroState, mut v: web.View<HeroMsg>) {
+    let _ = s
     v.header { v =>
         v.id("top")
         v.class("bs-hero dn-hero")
-        v.div { v =>
-            v.class("dn-hero-top")
-            v.span { v =>
-                v.class("dn-hero-brand")
-                v.text("DENPLAYER · PADANG")
-            }
-            hero_corner(s, mut v)
-        }
         v.div { v =>
             v.class("dn-hero-main")
             hero_lockup(mut v)
@@ -103,29 +96,9 @@ pub fn hero_draw(s: HeroState, mut v: web.View<HeroMsg>) {
                 v.class("bs-sr-only")
                 v.text("Denplayer — builder community in Padang")
             }
-            v.div { v =>
-                v.class("bs-hero-sub dn-hero-sub")
-                hero_lead(mut v)
-                hero_install(s, mut v)
-                hero_playbar(mut v)
-            }
-        }
-        v.div { v =>
-            v.class("dn-hero-foot")
-            v.div { v =>
-                v.class("dn-hero-pills")
-                v.span { v => v.class("dn-hero-pill"); v.text("50+ builders") }
-                v.span { v => v.class("dn-hero-pill"); v.text("AI · blockchain · game") }
-                v.span { v => v.class("dn-hero-pill"); v.text("14-day sprints") }
-            }
-            v.span { v =>
-                v.class("dn-hero-hint")
-                v.text("click the fluid to splash · hold to pull · move to stir")
-            }
-            v.a("#stats") { v =>
-                v.class("dn-hero-scroll")
-                v.aria_label("Scroll to The room")
-                v.text("↓ scroll")
+            v.p { v =>
+                v.class("dn-hero-desc")
+                v.text("A builder collective of 50+ in Padang shipping real projects in AI, blockchain, and games. 14-day sprints. Demo night every week.")
             }
         }
     }
