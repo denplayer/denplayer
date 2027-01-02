@@ -35,6 +35,9 @@ pub struct BeatState {
     pub kawaii: bool
     pub dancing: bool
     pub dance: DanceClock
+    pub topbar: bool
+    pub target: str
+    pub collapsed: bool
 }
 
 priv fn beat_patterns() -> [[u8; 4]; 4] {
@@ -74,14 +77,25 @@ pub fn beat_new(init: str) -> BeatState {
         kawaii: false,
         dancing: false,
         dance: DanceClock.new(),
+        topbar: false,
+        target: "#cv-beat",
+        collapsed: false,
     }
 }
 
+pub fn beat_topbar_new(init: str) -> BeatState {
+    let s = beat_new(init)
+    s.topbar = true
+    s.target = "#cv-beat-topbar".clone()
+    s
+}
+
 pub fn beat_init(mut s: BeatState, mut cmds: web.Cmds<BeatMsg>) {
-    cmds.observe_resize(1u32, "#cv-beat")
-    cmds.observe_visible(2u32, "")
+    cmds.observe_resize(1u32, s.target.clone())
+    cmds.observe_visible(2u32, if s.topbar { ".dn-topbar".clone() } else { "".clone() })
     cmds.match_media(3u32, "(prefers-reduced-motion: reduce)")
     cmds.subscribe(4u32, "visibility")
+    if s.topbar { cmds.subscribe(6u32, "scroll") }
     cmds.fonts_ready(5u32)
     beat_art_paint(s, true, mut cmds)
     s.sprites_ready = true
@@ -109,6 +123,17 @@ pub fn beat_on(mut s: BeatState, move msg: BeatMsg, ev: web.Event, mut cmds: web
 
 pub fn beat_notify(mut s: BeatState, kind: u32, req_id: u32, payload: str, mut cmds: web.Cmds<BeatMsg>) -> bool {
     let _ = req_id
+    if kind == web.HOST_WINDOW_SCROLL.to_u32() {
+        if s.topbar {
+            let se = web.ScrollEvent.parse(payload)
+            let now = se.top > 16.0
+            if now != s.collapsed {
+                s.collapsed = now
+                return true
+            }
+        }
+        return false
+    }
     if kind == web.HOST_RESIZE.to_u32() {
         let r = web.ResizeEvent.parse(payload)
         let was_wide: bool = s.css_w >= 440.0
@@ -221,6 +246,10 @@ pub fn beat_draw(s: BeatState, mut v: web.View<BeatMsg>) {
     let lw: f32 = if s.css_w >= 440.0 { 500.0 } else { 360.0 }
     let sc: f32 = s.css_w / lw
     let w_style: str = if lw > 420.0 { "--w:500;--scale:${sc}" } else { "--w:360;--scale:${sc}" }
+    if s.topbar {
+        beat_topbar_draw(s, os_key, w_style, mut v)
+        return
+    }
     v.section { v =>
         v.class("bs-band")
         v.id("ui")
@@ -607,6 +636,43 @@ priv fn beat_source_rows(mut v: web.View<BeatMsg>) {
         v.span { v =>
             v.class("source-row")
             v.code { v => v.class("source-text"); v.raw_html(web.SafeHtml.raw_trusted(html.clone())) }
+        }
+    }
+}
+
+priv fn beat_topbar_draw(s: BeatState, os_key: str, w_style: str, mut v: web.View<BeatMsg>) {
+    let cls = if s.collapsed { "dn-topbar is-collapsed" } else { "dn-topbar" }
+    v.div { v =>
+        v.class(cls)
+        v.div { v =>
+            v.class("dn-topbar-notch")
+            v.attr("role", "button")
+            v.tabindex("0")
+            v.aria_label("Drum rhythm — hover to open")
+            v.span { v => v.class("dn-topbar-notch-dot"); v.aria_hidden() }
+            v.span { v => v.class("dn-topbar-notch-label"); v.text("rhythm") }
+        }
+        v.div { v =>
+            v.class("dn-topbar-panel")
+            v.div { v =>
+                v.class("ui-window dn-topbar-window")
+                v.attr("data-os", os_key)
+                v.role("group")
+                v.aria_label("Drum rhythm machine")
+                v.attr("style", w_style)
+                v.div { v =>
+                    v.class("ui-surface")
+                    v.el("img") { v => v.attr("src", "./beat-still.png"); v.attr("alt", "") }
+                    v.canvas { v =>
+                        v.id("cv-beat-topbar")
+                        v.attr("width", "1000")
+                        v.attr("height", "704")
+                        v.aria_hidden()
+                    }
+                    v.span { v => v.class("bs-sr-only"); v.role("status") }
+                    v.div { v => v.class("ui-controls"); v.on_pointer_down(.Tap) }
+                }
+            }
         }
     }
 }

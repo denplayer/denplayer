@@ -656,5 +656,5 @@ priv fn beat_art_paint(s: BeatState, build_sprites: bool, mut cmds: web.Cmds<Bea
         beat_draw_web(mut c, s, look, lw)
     }
     let bytes = c.to_vec()
-    cmds.canvas2d_bytes("#cv-beat", bytes.view_of())
+    cmds.canvas2d_bytes(s.target.clone(), bytes.view_of())
 }

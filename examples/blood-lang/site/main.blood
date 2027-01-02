@@ -83,7 +83,6 @@ priv fn site_home_islands(page_wasm: str, mut v: web.View<web.NoMsg>) {
     v.island_of<web.NoMsg, bl_app.BenchState, bl_app.BenchMsg>(site_spec("bench", page_wasm, .Load), bl_app.bench_new, bl_app.bench_draw)
     v.island_of<web.NoMsg, bl_app.DerivesState, bl_app.DerivesMsg>(site_spec("derives", page_wasm, .Visible), bl_app.derives_new, bl_app.derives_draw)
     v.island_of<web.NoMsg, bl_app.VerifyState, bl_app.VerifyMsg>(site_spec("verify", page_wasm, .Visible), bl_app.verify_new, bl_app.verify_draw)
-    v.island_of<web.NoMsg, bl_app.BeatState, bl_app.BeatMsg>(site_spec("ui", page_wasm, .Visible), bl_app.beat_new, bl_app.beat_draw)
     v.island_of<web.NoMsg, bl_app.ShrinkState, bl_app.ShrinkMsg>(site_spec("shrinking", page_wasm, .Visible), bl_app.shrink_new, bl_app.shrink_draw)
     v.island_of<web.NoMsg, bl_app.EffectsState, bl_app.EffectsMsg>(site_spec("effects", page_wasm, .Visible), bl_app.effects_new, bl_app.effects_draw)
     v.island_of<web.NoMsg, bl_app.IncrState, bl_app.IncrMsg>(site_spec("incr", page_wasm, .Visible), bl_app.incr_new, bl_app.incr_draw)
@@ -187,6 +186,7 @@ priv fn home_page(
             }
             v.div { v =>
                 v.class("blood-sheet bs-has-ink bs-full bs-home rd-page dn-sheet")
+                v.island_of<web.NoMsg, bl_app.BeatState, bl_app.BeatMsg>(site_spec("topbar", page_wasm.clone(), .Load), bl_app.beat_topbar_new, bl_app.beat_draw)
                 v.main_el { v =>
                     v.class("bs-wide-main")
                     site_home_islands(page_wasm.clone(), mut v)
@@ -417,8 +417,9 @@ priv fn site_nf_css() -> str {
     "*{box-sizing:border-box}.nf{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#f3efe6;font-family:\"OpenMono Kinky\",\"IBM Plex Mono\",ui-monospace,monospace}.nf-code{font-family:\"Anton\",Impact,sans-serif;font-size:clamp(72px,14vw,160px);line-height:.9;color:#e01e32;margin:0}.nf h1{font-size:18px;font-weight:400;margin:0}.nf p{margin:0;color:#9a9791}.nf a{color:#ff4258;text-decoration:none;border-bottom:1px solid #505050}.nf a:hover{color:#fff;border-color:#e01e32}"
 }
 
-priv fn not_found_page(css_url: str) -> web.Document {
+priv fn not_found_page(css_url: str, page_wasm: str) -> web.Document {
     let v = web.View.new<web.NoMsg>()
+    v.island_of<web.NoMsg, bl_app.BeatState, bl_app.BeatMsg>(site_spec("topbar", page_wasm.clone(), .Load), bl_app.beat_topbar_new, bl_app.beat_draw)
     v.div { v =>
         v.class("nf")
         v.p { v => v.class("nf-code"); v.text("404") }
@@ -655,7 +656,7 @@ priv fn site_run_build() -> bool needs { std.sys.Fs, std.sys.Stdio, std.sys.Env 
             site.canonical("/"),
         ),
     )
-    site.add_page("/404.html", not_found_page(css_url.clone()))
+    site.add_page("/404.html", not_found_page(css_url.clone(), page_wasm_url.clone()))
     site.add_raw("llms.txt", site_llms_text(blood_repo)?)
 
     let rep = site.build()?
