@@ -8,6 +8,7 @@ pub enum Slot {
     Derives(web.IslandHost<DerivesState, DerivesMsg>)
     Verify(web.IslandHost<VerifyState, VerifyMsg>)
     Beat(web.IslandHost<BeatState, BeatMsg>)
+    Topbar(web.IslandHost<BeatState, BeatMsg>)
     Shrink(web.IslandHost<ShrinkState, ShrinkMsg>)
     Effects(web.IslandHost<EffectsState, EffectsMsg>)
     Incr(web.IslandHost<IncrState, IncrMsg>)
@@ -35,7 +36,7 @@ priv fn app_open_slot(entry: str, init: str) -> Slot {
     if entry == "concurrency" { return Slot.Conc(web.IslandHost.new<ConcState, ConcMsg>(conc_new(init))) }
     if entry == "safety" { return Slot.Safety(web.IslandHost.new<SafetyState, SafetyMsg>(safety_new(init))) }
     if entry == "hero_play" { return Slot.HeroPlay(web.IslandHost.new<FinaleState, FinaleMsg>(finale_hero_new(init))) }
-    if entry == "topbar" { return Slot.Beat(web.IslandHost.new<BeatState, BeatMsg>(beat_topbar_new(init))) }
+    if entry == "topbar" { return Slot.Topbar(web.IslandHost.new<BeatState, BeatMsg>(beat_topbar_new(init))) }
     if entry == "hero" { return Slot.Hero(web.IslandHost.new<HeroState, HeroMsg>(hero_new(init))) }
     Slot.Hero(web.IslandHost.new<HeroState, HeroMsg>(hero_new(init)))
 }
@@ -130,6 +131,7 @@ priv fn app_mount(move slot: Slot, mut out: [u8]) -> (Slot, u32) {
         .Derives(h) => { let (h2, n) = app_host_mount<DerivesState, DerivesMsg>(move h, derives_init, derives_draw, mut out); (Slot.Derives(move h2), n) }
         .Verify(h) => { let (h2, n) = app_host_mount<VerifyState, VerifyMsg>(move h, verify_init, verify_draw, mut out); (Slot.Verify(move h2), n) }
         .Beat(h) => { let (h2, n) = app_host_mount<BeatState, BeatMsg>(move h, beat_init, beat_draw, mut out); (Slot.Beat(move h2), n) }
+        .Topbar(h) => { let (h2, n) = app_host_mount<BeatState, BeatMsg>(move h, beat_init, beat_topbar_view, mut out); (Slot.Topbar(move h2), n) }
         .Shrink(h) => { let (h2, n) = app_host_mount<ShrinkState, ShrinkMsg>(move h, shrink_init, shrink_draw, mut out); (Slot.Shrink(move h2), n) }
         .Effects(h) => { let (h2, n) = app_host_mount<EffectsState, EffectsMsg>(move h, effects_init, effects_draw, mut out); (Slot.Effects(move h2), n) }
         .Incr(h) => { let (h2, n) = app_host_mount<IncrState, IncrMsg>(move h, incr_init, incr_draw, mut out); (Slot.Incr(move h2), n) }
@@ -149,6 +151,7 @@ priv fn app_resume(move slot: Slot, mut out: [u8]) -> (Slot, u32) {
         .Derives(h) => { let (h2, n) = app_host_resume<DerivesState, DerivesMsg>(move h, derives_init, derives_draw, mut out); (Slot.Derives(move h2), n) }
         .Verify(h) => { let (h2, n) = app_host_resume<VerifyState, VerifyMsg>(move h, verify_init, verify_draw, mut out); (Slot.Verify(move h2), n) }
         .Beat(h) => { let (h2, n) = app_host_resume<BeatState, BeatMsg>(move h, beat_init, beat_draw, mut out); (Slot.Beat(move h2), n) }
+        .Topbar(h) => { let (h2, n) = app_host_resume<BeatState, BeatMsg>(move h, beat_init, beat_topbar_view, mut out); (Slot.Topbar(move h2), n) }
         .Shrink(h) => { let (h2, n) = app_host_resume<ShrinkState, ShrinkMsg>(move h, shrink_init, shrink_draw, mut out); (Slot.Shrink(move h2), n) }
         .Effects(h) => { let (h2, n) = app_host_resume<EffectsState, EffectsMsg>(move h, effects_init, effects_draw, mut out); (Slot.Effects(move h2), n) }
         .Incr(h) => { let (h2, n) = app_host_resume<IncrState, IncrMsg>(move h, incr_init, incr_draw, mut out); (Slot.Incr(move h2), n) }
@@ -168,6 +171,7 @@ priv fn app_event(move slot: Slot, slot_idx: u32, val: str, mut out: [u8]) -> (S
         .Derives(h) => { let (h2, n) = app_event_host<DerivesState, DerivesMsg>(move h, slot_idx, val, derives_on, derives_draw, mut out); (Slot.Derives(move h2), n) }
         .Verify(h) => { let (h2, n) = app_event_host<VerifyState, VerifyMsg>(move h, slot_idx, val, verify_on, verify_draw, mut out); (Slot.Verify(move h2), n) }
         .Beat(h) => { let (h2, n) = app_event_host<BeatState, BeatMsg>(move h, slot_idx, val, beat_on, beat_draw, mut out); (Slot.Beat(move h2), n) }
+        .Topbar(h) => { let (h2, n) = app_event_host<BeatState, BeatMsg>(move h, slot_idx, val, beat_on, beat_topbar_view, mut out); (Slot.Topbar(move h2), n) }
         .Shrink(h) => { let (h2, n) = app_event_host<ShrinkState, ShrinkMsg>(move h, slot_idx, val, shrink_on, shrink_draw, mut out); (Slot.Shrink(move h2), n) }
         .Effects(h) => { let (h2, n) = app_event_host<EffectsState, EffectsMsg>(move h, slot_idx, val, effects_on, effects_draw, mut out); (Slot.Effects(move h2), n) }
         .Incr(h) => { let (h2, n) = app_event_host<IncrState, IncrMsg>(move h, slot_idx, val, incr_on, incr_draw, mut out); (Slot.Incr(move h2), n) }
@@ -187,6 +191,7 @@ priv fn app_notify(move slot: Slot, kind: u32, req_id: u32, payload: str, mut ou
         .Derives(h) => { let (h2, n) = app_host_notify<DerivesState, DerivesMsg>(move h, kind, req_id, payload, derives_notify, derives_draw, mut out); (Slot.Derives(move h2), n) }
         .Verify(h) => { let (h2, n) = app_host_notify<VerifyState, VerifyMsg>(move h, kind, req_id, payload, verify_notify, verify_draw, mut out); (Slot.Verify(move h2), n) }
         .Beat(h) => { let (h2, n) = app_host_notify<BeatState, BeatMsg>(move h, kind, req_id, payload, beat_notify, beat_draw, mut out); (Slot.Beat(move h2), n) }
+        .Topbar(h) => { let (h2, n) = app_host_notify<BeatState, BeatMsg>(move h, kind, req_id, payload, beat_notify, beat_topbar_view, mut out); (Slot.Topbar(move h2), n) }
         .Shrink(h) => { let (h2, n) = app_host_notify<ShrinkState, ShrinkMsg>(move h, kind, req_id, payload, shrink_notify, shrink_draw, mut out); (Slot.Shrink(move h2), n) }
         .Effects(h) => { let (h2, n) = app_host_notify<EffectsState, EffectsMsg>(move h, kind, req_id, payload, effects_notify, effects_draw, mut out); (Slot.Effects(move h2), n) }
         .Incr(h) => { let (h2, n) = app_host_notify<IncrState, IncrMsg>(move h, kind, req_id, payload, incr_notify, incr_draw, mut out); (Slot.Incr(move h2), n) }
@@ -254,6 +259,7 @@ priv fn app_flush(move slot: Slot, mut out: [u8]) -> (Slot, u32) {
         .Derives(h) => { let n = h.flush(mut out); (Slot.Derives(h), n) }
         .Verify(h) => { let n = h.flush(mut out); (Slot.Verify(h), n) }
         .Beat(h) => { let n = h.flush(mut out); (Slot.Beat(h), n) }
+        .Topbar(h) => { let n = h.flush(mut out); (Slot.Topbar(h), n) }
         .Shrink(h) => { let n = h.flush(mut out); (Slot.Shrink(h), n) }
         .Effects(h) => { let n = h.flush(mut out); (Slot.Effects(h), n) }
         .Incr(h) => { let n = h.flush(mut out); (Slot.Incr(h), n) }

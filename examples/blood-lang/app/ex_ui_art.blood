@@ -635,7 +635,8 @@ priv fn beat_hit_action(os: u8, lw: f32, x: f32, y: f32) -> (u8, u64, u64) {
 
 priv fn beat_art_paint(s: BeatState, build_sprites: bool, mut cmds: web.Cmds<BeatMsg>) {
     let c = web.Canvas2d.new()
-    let lw: f32 = if s.css_w >= 440.0 { 500.0 } else { 360.0 }
+    let lw: f32 = if s.topbar { 500.0 } else if s.css_w >= 440.0 { 500.0 } else { 360.0 }
+    let wide: bool = lw > 420.0
     c.size(lw, 352.0, 2.0)
     c.set_transform(2.0, 0.0, 0.0, 2.0, 0.0, 0.0)
     c.alpha(1.0)
@@ -646,14 +647,43 @@ priv fn beat_art_paint(s: BeatState, build_sprites: bool, mut cmds: web.Cmds<Bea
     c.line_join(0u8)
     if build_sprites { beat_build_sprites(mut c) }
     let look = beat_look(s.os)
-    beat_fill_c(mut c, look.win, 1.0)
-    c.fill_rect(0.0, 0.0, lw, 352.0)
-    if s.os == 1u8 {
-        beat_draw_mac(mut c, s, look, lw)
-    } else if s.os == 2u8 {
-        beat_draw_linux(mut c, s, look, lw)
+    if s.topbar {
+        // Seamless: just the drum grid and controls, no browser/window chrome.
+        c.clear_rect(0.0, 0.0, lw, 352.0)
+        let (gx, gy, gw) = beat_geom(0u8, lw)
+        beat_draw_grid(mut c, s, look, 0u8, gx, gy - 14.0, gw)
+        let inner = lw - 28.0
+        beat_fill_c(mut c, look.soft, 0.65)
+        c.fill_rect(14.0, 305.0, inner, 1.0)
+        let phw: f32 = if wide { 38.0 } else { 42.0 }
+        let pvh: f32 = if wide { 28.0 } else { 30.0 }
+        let pcx = 14.0 + phw * 0.5
+        beat_box(mut c, pcx - 19.0, 329.0 - pvh * 0.5, 38.0, pvh, 3.0, look.ctrl, 1.0, look.line, 1.0, 1.0)
+        beat_play_icon(mut c, pcx, 329.0, s.playing, look.accent)
+        if wide {
+            let names: [str; 4] = ["pulse", "heartbeat", "drip", "rush"]
+            let x: f32 = 66.0
+            for i in 0..4u64 {
+                let nm = names[i]
+                let tw: f32 = nm.len().to_f32() * 6.8 + 2.0
+                let active = s.beat == i.to_u8()
+                let ink: BeatCol = if active { look.accent } else { look.dim }
+                beat_text(mut c, nm, x + tw * 0.5, 329.0, 11.0, 0u8, 1u8, 2u8, ink, 1.0)
+                if active { beat_fill_rr(mut c, x + 1.0, 338.5, tw - 2.0, 1.5, 0.0, look.accent, 1.0) }
+                x += tw + 14.0
+            }
+        }
+        beat_draw_tempo(mut c, s, look, 0u8, 14.0 + inner, 329.0, wide, false)
     } else {
-        beat_draw_web(mut c, s, look, lw)
+        beat_fill_c(mut c, look.win, 1.0)
+        c.fill_rect(0.0, 0.0, lw, 352.0)
+        if s.os == 1u8 {
+            beat_draw_mac(mut c, s, look, lw)
+        } else if s.os == 2u8 {
+            beat_draw_linux(mut c, s, look, lw)
+        } else {
+            beat_draw_web(mut c, s, look, lw)
+        }
     }
     let bytes = c.to_vec()
     cmds.canvas2d_bytes(s.target.clone(), bytes.view_of())

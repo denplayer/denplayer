@@ -16,7 +16,7 @@ Requires `blood 0.0.28` on `PATH` and `wasm-ld` (`brew install lld` on macOS).
 ## Structure
 
 - `examples/blood-lang/app/ex_*.blood` — 13 animated islands (hero, ship velocity, generative pipelines, model checking, game lab, property test, agent tools, fast iterations, smart guardrails, playable in the browser, safe shared state, parallel agents, memory safe).
-- `examples/blood-lang/site/main.blood` — site builder, English SEO head, JSON-LD, Denplayer editorial bands, 404. The drum rhythm is mounted globally as the `topbar` island on every page: expanded at the top, collapses into a centered MacBook-style notch after 16px of scroll, and expands on hover/focus to edit the pattern.
+- `examples/blood-lang/site/main.blood` — site builder, English SEO head, JSON-LD, Denplayer editorial bands, 404. The drum rhythm is mounted globally as the `topbar` island on every page: expanded seamlessly at the top (no browser/window chrome, just the grid and controls), collapses into a centered MacBook-style notch after 16px of scroll, and expands on hover/focus to edit the pattern.
 - `assets/css/denplayer.css` — animation overlay (drop breathe, stamp land, marquee, bar grow, scroll-driven band reveal, pulse).
 - `assets/public/logo.png`, `assets/public/llms.txt` — logo and community overview.
 - `.blood-web/` — pinned `anomalyco/blood-web` v1 packages (`web`, `web_build`).

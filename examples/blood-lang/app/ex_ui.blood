@@ -363,7 +363,7 @@ priv fn beat_tap(mut s: BeatState, ev_value: str, mut cmds: web.Cmds<BeatMsg>) {
     let sy: f32 = 352.0 / std.f32.max(60.0, s.css_h)
     let px: f32 = p.x.to_f32() * sx
     let py: f32 = p.y.to_f32() * sy
-    let (akind, aa, ab) = beat_hit_action(s.os, lw, px, py)
+    let (akind, aa, ab) = if s.topbar { beat_hit_action(0u8, lw, px, py + 14.0) } else { beat_hit_action(s.os, lw, px, py) }
     if akind == 0u8 { return }
     if akind == 1u8 {
         beat_toggle_pad(mut s, aa, ab, mut cmds)
@@ -640,6 +640,13 @@ priv fn beat_source_rows(mut v: web.View<BeatMsg>) {
     }
 }
 
+pub fn beat_topbar_view(s: BeatState, mut v: web.View<BeatMsg>) {
+    let os_key: str = match s.os { 0u8 => "browser", 1u8 => "macOS", _ => "Linux" }
+    let sc: f32 = s.css_w / 500.0
+    let w_style: str = "--w:500;--scale:${sc}"
+    beat_topbar_draw(s, os_key, w_style, mut v)
+}
+
 priv fn beat_topbar_draw(s: BeatState, os_key: str, w_style: str, mut v: web.View<BeatMsg>) {
     let cls = if s.collapsed { "dn-topbar is-collapsed" } else { "dn-topbar" }
     v.div { v =>
@@ -661,8 +668,7 @@ priv fn beat_topbar_draw(s: BeatState, os_key: str, w_style: str, mut v: web.Vie
                 v.aria_label("Drum rhythm machine")
                 v.attr("style", w_style)
                 v.div { v =>
-                    v.class("ui-surface")
-                    v.el("img") { v => v.attr("src", "./beat-still.png"); v.attr("alt", "") }
+                    v.class("ui-surface dn-topbar-surface")
                     v.canvas { v =>
                         v.id("cv-beat-topbar")
                         v.attr("width", "1000")
