@@ -78,6 +78,7 @@ priv fn site_spec(name: str, page_wasm: str, trigger: web.IslandTrigger) -> web.
 }
 
 priv fn site_home_islands(page_wasm: str, mut v: web.View<web.NoMsg>) {
+    v.island_of<web.NoMsg, bl_app.FinaleState, bl_app.FinaleMsg>(site_spec("hero_play", page_wasm, .Load), bl_app.finale_hero_new, bl_app.finale_hero_draw)
     v.island_of<web.NoMsg, bl_app.HeroState, bl_app.HeroMsg>(site_spec("hero", page_wasm, .Load), bl_app.hero_new, bl_app.hero_draw)
     v.island_of<web.NoMsg, bl_app.BenchState, bl_app.BenchMsg>(site_spec("bench", page_wasm, .Load), bl_app.bench_new, bl_app.bench_draw)
     v.island_of<web.NoMsg, bl_app.DerivesState, bl_app.DerivesMsg>(site_spec("derives", page_wasm, .Visible), bl_app.derives_new, bl_app.derives_draw)

@@ -33,6 +33,7 @@ priv fn app_open_slot(entry: str, init: str) -> Slot {
     if entry == "borrowing" { return Slot.Borrow(web.IslandHost.new<BorrowState, BorrowMsg>(borrow_new(init))) }
     if entry == "concurrency" { return Slot.Conc(web.IslandHost.new<ConcState, ConcMsg>(conc_new(init))) }
     if entry == "safety" { return Slot.Safety(web.IslandHost.new<SafetyState, SafetyMsg>(safety_new(init))) }
+    if entry == "hero_play" { return Slot.Finale(web.IslandHost.new<FinaleState, FinaleMsg>(finale_new("#hero-fluid"))) }
     Slot.Hero(web.IslandHost.new<HeroState, HeroMsg>(hero_new(init)))
 }
 

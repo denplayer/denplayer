@@ -2,7 +2,7 @@
 
 Community website for **Denplayer** — 50+ builders in Padang, Sumatera Barat, Indonesia shipping projects across **AI**, **blockchain**, and **games**.
 
-Written in Blood (`0.0.28`) on the local `.blood-web/` toolchain, with a printed-sheet ink visual system and 13 live interactive islands. The full-width hero uses a playable WebGL2 liquid metaball simulation as its background (move to stir, click to splash, hold to pull, auto-splashes, splash/pause controls), and the fluid playground section below renders the full-bleed metaball stage. All public copy is Denplayer-focused English; the Blood toolchain is build-time only and never mentioned on the site.
+Written in Blood (`0.0.28`) on the local `.blood-web/` toolchain, with a printed-sheet ink visual system and 13 live interactive islands. The full-width hero background is the exact filtered fluid-playground simulation from the `finale` island (same metaball liquid, move to stir, click to splash, hold to pull), mounted behind the hero UI; the fluid playground section below renders the same full-bleed stage. All public copy is Denplayer-focused English; the Blood toolchain is build-time only and never mentioned on the site.
 
 ## Run
 

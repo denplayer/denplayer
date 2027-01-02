@@ -413,21 +413,19 @@
 .dn-sheet .bs-hero.dn-hero .dn-hero-fluid {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 90% 100% at 55% 45%, transparent 0%, rgba(10,10,10,0.55) 100%);
+  background: radial-gradient(ellipse 70% 85% at 50% 55%, rgba(90, 12, 24, 0.20), transparent 74%);
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
 }
 .dn-sheet .bs-hero.dn-hero .dn-hero-fluid .dn-hero-liquid {
   display: block;
   width: 100%;
   height: 100%;
   margin: 0;
-  opacity: 0.42;
-  filter: blur(0.4px) saturate(1.12);
-  mix-blend-mode: screen;
+  opacity: 1;
   pointer-events: auto;
   touch-action: pan-y pinch-zoom;
   user-select: none;
@@ -437,3 +435,52 @@
 .dn-sheet .bs-hero.dn-hero .dn-hero-top,
 .dn-sheet .bs-hero.dn-hero .dn-hero-main,
 .dn-sheet .bs-hero.dn-hero .dn-hero-foot { z-index: 3; }
+
+/* Hero fluid playground island (sibling behind hero header) */
+.dn-sheet [data-bw-island="hero_play"] {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: min(96svh, 960px);
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  background: radial-gradient(ellipse 70% 85% at 50% 55%, rgba(90, 12, 24, 0.20), transparent 74%);
+}
+.dn-sheet [data-bw-island="hero_play"] .dn-hero-fluid {
+  position: absolute;
+  inset: 0;
+}
+.dn-sheet #hero-fluid {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dn-sheet .bs-hero.dn-hero {
+  z-index: 2;
+  background: transparent;
+  pointer-events: none;
+}
+.dn-sheet .bs-hero.dn-hero a,
+.dn-sheet .bs-hero.dn-hero button { pointer-events: auto; }
+
+/* Liquid playground as hero background: soften slightly so hero copy stays readable */
+.dn-sheet [data-bw-island="hero_play"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.42) 44%, rgba(10,10,10,0.10) 72%, rgba(10,10,10,0.18) 100%),
+    radial-gradient(ellipse 85% 95% at 50% 50%, transparent 40%, rgba(10,10,10,0.55) 100%);
+}
+.dn-sheet [data-bw-island="hero_play"] .dn-hero-fluid { z-index: 0; }
