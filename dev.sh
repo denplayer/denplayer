@@ -1,5 +1,6 @@
 #!/bin/sh
-# Build the Denplayer community site and serve target/dist locally.
+# Build the Denplayer site once, then run the foreground dev server.
+# Watches examples/blood-lang/ and assets/ and rebuilds + auto-reloads on save.
 # Usage: ./dev.sh [port]   (default 4173)
 set -eu
 cd "$(dirname "$0")"
@@ -12,5 +13,4 @@ blood build bl_site.main -o target/site-build
 cp target/page.wasm target/blood-lang-page.wasm
 rm -rf target/dist
 ./target/site-build target/dist
-echo "Denplayer: http://127.0.0.1:$PORT"
-exec python3 -m http.server "$PORT" --bind 127.0.0.1 --directory target/dist
+exec python3 scripts/dev-server.py "$PORT"

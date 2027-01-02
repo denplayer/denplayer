@@ -7,9 +7,12 @@ Written in Blood (`0.0.28`) on the local `.blood-web/` toolchain, with a printed
 ## Run
 
 ```sh
-./dev.sh          # build + serve on http://127.0.0.1:4173
+./dev.sh          # build + watch + auto-reload on http://127.0.0.1:4173
 ./dev.sh 8080     # custom port
 ```
+
+`dev.sh` runs in the foreground and watches `examples/blood-lang/` and `assets/`:
+every save rebuilds the WASM + site and reloads open browser tabs automatically (Ctrl+C to stop).
 
 Requires `blood 0.0.28` on `PATH` and `wasm-ld` (`brew install lld` on macOS).
 
