@@ -521,6 +521,7 @@
   transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .dn-topbar-notch {
+  position: relative;
   pointer-events: auto;
   display: none;
   align-items: center;
@@ -671,55 +672,96 @@
 .blood-sheet.bs-full .bs-wide-main { padding-top: 0; }
 .dn-sheet [data-bw-island="hero_play"] { top: 0; }
 
-/* ── Morph topbar: grows from notch, shrinks back, square top edge ────────── */
+/* ── Morph notch: the button IS the expanding panel (no second element) ──── */
 .dn-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  pointer-events: none;
-}
-.dn-topbar.is-collapsed .dn-topbar-notch {
-  display: inline-flex;
   margin: 0;
-  padding: 8px 20px;
-  border-radius: 0 0 10px 10px;
-}
-.dn-topbar-panel {
-  transform-origin: top center;
-  border-radius: 0 0 16px 16px;
-  transition:
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.26s ease,
-    padding 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-  max-height: 560px;
-  opacity: 1;
-  transform: translateY(0) scale(1, 1);
-  padding: 10px 12px 8px;
-  pointer-events: auto;
-}
-.dn-topbar.is-collapsed .dn-topbar-panel {
-  max-height: 0;
-  opacity: 0;
-  transform: translateY(-8px) scale(0.18, 0.02);
-  padding: 0 12px;
+  padding: 0;
   pointer-events: none;
+  z-index: 90;
 }
-.dn-topbar.is-collapsed:hover .dn-topbar-panel,
-.dn-topbar.is-collapsed:focus-within .dn-topbar-panel {
-  max-height: 560px;
-  opacity: 1;
-  transform: translateY(0) scale(1, 1);
+.dn-topbar-notch {
+  position: relative;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 103px;
+  height: 31px;
+  padding: 0 18px;
+  border: 0;
+  border-top: 0 !important;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, rgba(28, 20, 22, 0.94), rgba(12, 10, 10, 0.96));
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  color: #e6e6e6;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  overflow: hidden;
+  transform-origin: top center;
+  transition:
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dn-topbar-notch-dot {
+  flex: none;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--dn-red);
+  animation: dn-pulse 1.8s ease-in-out infinite;
+  transition: opacity 0.2s ease;
+}
+.dn-topbar-notch-label { white-space: nowrap; transition: opacity 0.2s ease; }
+/* Expanded: the notch itself becomes the panel */
+.dn-topbar:hover .dn-topbar-notch,
+.dn-topbar:focus-within .dn-topbar-notch,
+.dn-topbar:not(.is-collapsed) .dn-topbar-notch {
+  width: min(540px, calc(100vw - 24px));
+  height: 395px;
   padding: 10px 12px 8px;
+  border-radius: 0 0 16px 16px;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.dn-topbar:hover .dn-topbar-notch-dot,
+.dn-topbar:focus-within .dn-topbar-notch-dot,
+.dn-topbar:not(.is-collapsed) .dn-topbar-notch-dot,
+.dn-topbar:hover .dn-topbar-notch-label,
+.dn-topbar:focus-within .dn-topbar-notch-label,
+.dn-topbar:not(.is-collapsed) .dn-topbar-notch-label { opacity: 0; width: 0; }
+/* The drum lives inside the notch; hidden while collapsed */
+.dn-topbar-panel {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 10px 12px 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease 0.12s;
+}
+.dn-topbar:hover .dn-topbar-panel,
+.dn-topbar:focus-within .dn-topbar-panel,
+.dn-topbar:not(.is-collapsed) .dn-topbar-panel {
+  opacity: 1;
   pointer-events: auto;
 }
-.dn-topbar.is-collapsed:hover .dn-topbar-notch,
-.dn-topbar.is-collapsed:focus-within .dn-topbar-notch { border-radius: 0 0 10px 10px; }
-.dn-topbar-notch, .dn-topbar-panel { border-top: 0 !important; border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
-
-/* Hero stays true full-bleed after topbar flush + margin reset */
-.dn-sheet .bs-hero.dn-hero {
-  width: 100vw;
-  margin: 0 0 0 calc(50% - 50vw);
+.dn-topbar-window { margin: 0 auto; }
+.dn-topbar .ui-controls { position: absolute; inset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .dn-topbar-notch, .dn-topbar-panel, .dn-topbar-notch-dot, .dn-topbar-notch-label { transition: none; animation: none; }
 }

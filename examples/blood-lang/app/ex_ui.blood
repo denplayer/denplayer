@@ -658,10 +658,9 @@ priv fn beat_topbar_draw(s: BeatState, os_key: str, w_style: str, mut v: web.Vie
             v.aria_label("Drum rhythm — hover to open")
             v.span { v => v.class("dn-topbar-notch-dot"); v.aria_hidden() }
             v.span { v => v.class("dn-topbar-notch-label"); v.text("rhythm") }
-        }
-        v.div { v =>
-            v.class("dn-topbar-panel")
             v.div { v =>
+                v.class("dn-topbar-panel")
+                v.div { v =>
                 v.class("ui-window dn-topbar-window")
                 v.attr("data-os", os_key)
                 v.role("group")
@@ -678,6 +677,7 @@ priv fn beat_topbar_draw(s: BeatState, os_key: str, w_style: str, mut v: web.Vie
                     v.span { v => v.class("bs-sr-only"); v.role("status") }
                     v.div { v => v.class("ui-controls"); v.on_pointer_down(.Tap) }
                 }
+            }
             }
         }
     }
