@@ -607,19 +607,19 @@
 
 /* Seamless topbar drum rhythm: no window/browser chrome or frame */
 .dn-topbar-panel {
-  background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  background:
+    linear-gradient(180deg, rgba(28, 20, 22, 0.92), rgba(12, 10, 10, 0.94));
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  backdrop-filter: blur(18px) saturate(1.1);
   border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 4px 10px 2px;
-  margin-top: 6px;
-  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 10px 12px 8px;
+  margin-top: 8px;
 }
 .dn-topbar.is-collapsed .dn-topbar-panel { margin-top: 0; padding: 0; border: 0; }
 .dn-topbar.is-collapsed:hover .dn-topbar-panel,
-.dn-topbar.is-collapsed:focus-within .dn-topbar-panel { padding: 4px 10px 2px; border: 0; }
+.dn-topbar.is-collapsed:focus-within .dn-topbar-panel { padding: 10px 12px 8px; border: 0; }
 .dn-topbar .ui-window,
 .dn-topbar .dn-topbar-window {
   background: transparent;
